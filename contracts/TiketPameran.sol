@@ -41,8 +41,8 @@ contract TiketPameran is ERC721URIStorage, AccessControl {
         onlyRole(PANITIA_ROLE)
         returns (uint256 eventId) 
     {
-        require(bytes(name).length > 0,  "Nama Kosong");
-        require(quota > 0, "Kouta harus lebih dari 0");
+        require(bytes(name).length > 0,  "Nama kosong");
+        require(quota > 0, "Kuota harus lebih dari 0");
 
         eventId = ++eventCount;
         events_[eventId] = EventData(name,  quota, 0,  true);
@@ -56,10 +56,10 @@ contract TiketPameran is ERC721URIStorage, AccessControl {
         onlyRole(PANITIA_ROLE)
         returns  (uint256 tokenId)
     {
-        require(to != address(0), "Penerima Tidak Valid");
+        require(to != address(0), "Penerima tidak valid");
         EventData storage e = events_[eventId];
         require(e.exists, "Zona tidak ditemukan");
-        require(e.issued < e.quota, "Kuota Habis");
+        require(e.issued < e.quota, "Kuota habis");
 
         e.issued += 1;          // Ubah state  lebih dahulu
         tokenId =  ++_nextTokenId;
@@ -72,9 +72,9 @@ contract TiketPameran is ERC721URIStorage, AccessControl {
     }
 
     //petugas melakukan checkin
-    function checkin(uint256 tokenId) external onlyRole(PETUGAS_ROLE) {
+    function checkIn(uint256 tokenId) external onlyRole(PETUGAS_ROLE) {
         _requireOwned(tokenId);
-        require(!used[tokenId], "TIket sudah dipakai");
+        require(!used[tokenId], "Tiket sudah dipakai");
 
         used[tokenId] = true;
         emit TicketUsed(tokenId, msg.sender);
