@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Polnes Berunjuk Karya</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 16px;
+        color: #222;
+      }
+      h1 {
+        margin-bottom: 4px;
+      }
+      .badge {
+        background: #fff3cd;
+        padding: 2px 8px;
+        border-radius: 6px;
+        font-size: 13px;
+      }
+      .kartu {
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        padding: 12px;
+        margin: 8px 0;
+      }
+      button {
+        padding: 6px 12px;
+        cursor: pointer;
+      }
+      input {
+        padding: 6px;
+        margin: 4px 4px 4px 0;
+      }
+      #status {
+        padding: 8px 12px;
+        border-radius: 8px;
+        margin: 12px 0;
+        background: #eef;
+      }
+      #status.ok {
+        background: #e3f7e3;
+      }
+      #status.err {
+        background: #fde2e2;
+      }
+      .kecil {
+        font-size: 13px;
+        color: #555;
+        word-break: break-all;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Polnes Berunjuk Karya</h1>
+    <span class="badge">Acara simulasi untuk proyek akhir</span>
+
+    <div class="kartu">
+      <button id="btnConnect">Hubungkan MetaMask</button>
+      <div class="kecil">Akun: <span id="akun">-</span></div>
+      <div class="kecil">
+        Jaringan: <span id="jaringan">-</span> | Peran:
+        <span id="peran">-</span>
+      </div>
+    </div>
+
+    <div id="status">Belum terhubung.</div>
+
+    <div id="app" hidden>
+      <h2>Zona pameran</h2>
+      <div id="zona"></div>
+
+      <div id="panelPanitia" class="kartu" hidden>
+        <h3>Panel panitia</h3>
+        <div>
+          <input id="namaZona" placeholder="Nama zona baru" />
+          <input id="kuotaZona" type="number" min="1" placeholder="Kuota" />
+          <button id="btnBuatZona">Buat zona</button>
+        </div>
+        <div>
+          <input
+            id="penerima"
+            size="42"
+            placeholder="Alamat wallet penerima (0x...)"
+          />
+          <input id="idZona" type="number" min="1" placeholder="ID zona" />
+          <input id="uriTiket" size="30" value="ipfs://contoh/metadata.json" />
+          <button id="btnTerbit">Terbitkan tiket</button>
+        </div>
+      </div>
+
+      <div id="panelPetugas" class="kartu" hidden>
+        <h3>Panel petugas</h3>
+        <input id="idCheckin" type="number" min="1" placeholder="ID tiket" />
+        <button id="btnCheckin">Check-in</button>
+      </div>
+
+      <h2>Tiket saya</h2>
+      <div id="tiketSaya"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

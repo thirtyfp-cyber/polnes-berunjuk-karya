@@ -1,0 +1,154 @@
+const cfg = window.APP_CONFIG;
+let provider, signer, contract, account;
+const $ = (id) => document.getElementById(id);
+
+function setStatus(msg, type) {
+  const s = $("status");
+  s.textContent = msg;
+  s.className = type || "";
+}
+
+function pesanError(e) {
+  if (e.code === "ACTION_REJECTED") return "Transaksi ditolak di wallet.";
+  return e.reason || e.shortMessage || e.message || "Terjadi kesalahan.";
+}
+
+async function kirimTx(fn, labelSukses) {
+  try {
+    setStatus("Menunggu persetujuan wallet...");
+    const tx = await fn();
+    setStatus("Transaksi dikirim, menunggu konfirmasi...");
+    const receipt = await tx.wait();
+    setStatus(
+      `${labelSukses} (blok ${receipt.blockNumber}, gasUsed ${receipt.gasUsed})`,
+      "ok",
+    );
+    await muatData();
+  } catch (e) {
+    setStatus("Gagal: " + pesanError(e), "err");
+  }
+}
+
+async function connect() {
+  if (!window.ethereum) {
+    setStatus("MetaMask tidak ditemukan. Pasang MetaMask dulu.", "err");
+    return;
+  }
+  try {
+    provider = new ethers.BrowserProvider(window.ethereum);
+    await provider.send("eth_requestAccounts", []);
+    signer = await provider.getSigner();
+    account = await signer.getAddress();
+    const net = await provider.getNetwork();
+    $("akun").textContent = account;
+    $("jaringan").textContent = "chainId " + net.chainId;
+
+    if (Number(net.chainId) !== cfg.chainId) {
+      $("app").hidden = true;
+      setStatus(
+        `Jaringan salah. Pindah ke chainId ${cfg.chainId} di MetaMask.`,
+        "err",
+      );
+      return;
+    }
+    contract = new ethers.Contract(cfg.address, cfg.abi.abi, signer);
+    $("app").hidden = false;
+    setStatus("Terhubung.", "ok");
+    await muatData();
+  } catch (e) {
+    setStatus("Gagal terhubung: " + pesanError(e), "err");
+  }
+}
+
+async function muatData() {
+  const isPanitia = await contract.hasRole(
+    await contract.PANITIA_ROLE(),
+    account,
+  );
+  const isPetugas = await contract.hasRole(
+    await contract.PETUGAS_ROLE(),
+    account,
+  );
+  $("peran").textContent =
+    [isPanitia && "Panitia", isPetugas && "Petugas"]
+      .filter(Boolean)
+      .join(", ") || "Peserta";
+  $("panelPanitia").hidden = !isPanitia;
+  $("panelPetugas").hidden = !isPetugas;
+
+  // Daftar zona
+  const n = Number(await contract.eventCount());
+  const zona = $("zona");
+  zona.replaceChildren();
+  for (let i = 1; i <= n; i++) {
+    const e = await contract.events_(i);
+    const sisa = e.quota - e.issued;
+    const div = document.createElement("div");
+    div.className = "kartu";
+    div.textContent =
+      `ID ${i}: ${e.name} | terbit ${e.issued} dari ${e.quota} | ` +
+      (sisa > 0n ? `sisa ${sisa}` : "KUOTA HABIS");
+    zona.appendChild(div);
+  }
+
+  // Tiket milik akun ini
+  const daftar = $("tiketSaya");
+  daftar.replaceChildren();
+  const logs = await contract.queryFilter(
+    contract.filters.TicketIssued(null, null, account),
+  );
+  let jumlah = 0;
+  for (const log of logs) {
+    const tokenId = log.args[0];
+    const pemilik = await contract.ownerOf(tokenId);
+    if (pemilik.toLowerCase() !== account.toLowerCase()) continue;
+    const dipakai = await contract.used(tokenId);
+    const uri = await contract.tokenURI(tokenId);
+    const div = document.createElement("div");
+    div.className = "kartu";
+    div.textContent =
+      `Tiket #${tokenId} | zona ${log.args[1]} | ` +
+      (dipakai ? "SUDAH DIPAKAI" : "belum dipakai") +
+      ` | ${uri}`;
+    daftar.appendChild(div);
+    jumlah++;
+  }
+  if (jumlah === 0) daftar.textContent = "Belum ada tiket.";
+}
+
+$("btnConnect").onclick = connect;
+
+$("btnBuatZona").onclick = () => {
+  const nama = $("namaZona").value.trim();
+  const kuota = $("kuotaZona").value;
+  kirimTx(() => contract.createEvent(nama, kuota || 0), "Zona dibuat");
+};
+
+$("btnTerbit").onclick = () => {
+  const penerima = $("penerima").value.trim();
+  if (!ethers.isAddress(penerima)) {
+    setStatus("Alamat penerima tidak valid.", "err");
+    return;
+  }
+  kirimTx(
+    () =>
+      contract.issueTicket(
+        penerima,
+        $("idZona").value || 0,
+        $("uriTiket").value,
+      ),
+    "Tiket diterbitkan",
+  );
+};
+
+$("btnCheckin").onclick = () => {
+  kirimTx(
+    () => contract.checkIn($("idCheckin").value || 0),
+    "Check-in berhasil",
+  );
+};
+
+if (window.ethereum) {
+  window.ethereum.on("accountsChanged", () => location.reload());
+  window.ethereum.on("chainChanged", () => location.reload());
+}
