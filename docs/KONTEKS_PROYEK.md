@@ -1,6 +1,6 @@
 # KONTEKS PROYEK (berikan ke asisten AI di awal setiap sesi)
 
-Terakhir diperbarui: [isi tanggal] oleh [isi nama]
+Terakhir diperbarui: 4 November 2026 oleh [isi nama]
 
 File ini adalah sumber kebenaran bersama untuk anggota kelompok dan asisten AI masing-masing. Jika ada keputusan baru, ubah file ini, `git push`, lalu beri tahu grup.
 
@@ -59,12 +59,34 @@ Prinsip: AI hanya memberi saran. Kontrak menolak tindakan tidak sah meskipun has
 | Fitur AI lanjutan | LLM menyusun draf deskripsi dari fakta panitia (dipilih satu saja) |
 | Sumber gambar | Mayoritas publik berlisensi (CC0/CC BY), sebagian karya kelompok/teman dengan izin untuk test dan demo |
 
-### Keputusan yang belum final (putuskan bersama, lalu perbarui file ini)
+### Keputusan teknologi (ditetapkan, perubahan lewat issue)
 
-- Layanan pinning IPFS: [Pinata atau lainnya]
-- Kerangka kerja AI: [TensorFlow/Keras atau PyTorch]
-- Layanan atau model LLM: [isi]
-- Hosting backend saat demo: [lokal atau lainnya]
+| Hal | Keputusan | Alasan singkat |
+|---|---|---|
+| Kerangka AI | TensorFlow/Keras (Python 3.10 atau 3.11) + scikit-learn untuk SVM | API sederhana, MobileNetV2 tersedia bawaan, jalan di CPU laptop |
+| Layanan pinning IPFS | Pinata (paket gratis) | Mudah dipakai, ada dashboard untuk mengecek pin |
+| Cara unggah ke IPFS | Frontend memanggil `POST /pin` di backend, backend meneruskan ke Pinata | JWT Pinata tidak boleh berada di kode browser |
+| LLM | Gemini API (paket gratis), nama model dicatat di log eksperimen. Jika LLM gagal, backend memakai deskripsi templat dan menandainya | Tanpa GPU dan tanpa biaya. Fallback dipakai untuk skenario "layanan AI gagal" |
+| Backend | FastAPI + Uvicorn, port 8000 | Ringan, dokumentasi otomatis di `/docs` |
+| Hosting backend saat demo | Lokal di laptop Sahwa (frontend 3000, backend 8000, node Hardhat 8545) | Tidak perlu server |
+| Penyimpanan dataset dan model | Google Drive kelompok, bukan Git | Ukuran besar |
+
+Port dan alamat tetap: node Hardhat `http://127.0.0.1:8545`, frontend `http://localhost:3000`, backend `http://localhost:8000`. Backend mengaktifkan CORS untuk `http://localhost:3000`.
+
+Endpoint backend yang disepakati:
+
+| Endpoint | Fungsi | Pemilik |
+|---|---|---|
+| `POST /predict` | Terima gambar, kembalikan kategori, confidence, deskripsi, model_versi | D (model dari C) |
+| `POST /pin` | Terima berkas atau JSON metadata, kembalikan CID dari Pinata | D (dipakai B) |
+| `GET /health` | Cek layanan hidup | D |
+
+Rahasia hanya di file `.env` lokal masing-masing (tidak di-commit). Repo menyediakan `.env.example` tanpa nilai:
+
+```
+PINATA_JWT=
+GEMINI_API_KEY=
+```
 
 ## 3. Tidak dikerjakan (jangan ditambahkan)
 
@@ -76,10 +98,10 @@ Pengayaan hanya jika fitur minimum sudah selesai: palet warna K-Means pada tampi
 
 | Anggota | Area | Folder |
 |---|---|---|
-| A: [nama] | Blockchain inti: kontrak, test, keamanan, deploy Sepolia, gas | `contracts/`, `test/`, `scripts/` |
-| B: [nama] | Frontend, MetaMask, penanganan error, unggah IPFS | `frontend/` |
-| C: [nama] | Dataset, manifest, split, CNN, SVM, evaluasi | `ai/` |
-| D: [nama] | Backend Python, LLM, evaluasi LLM, laporan, video, slide | `backend/`, `laporan/` |
+| A: Fauzan | Blockchain inti: kontrak, test, keamanan, deploy Sepolia, gas | `contracts/`, `test/`, `scripts/` |
+| B: Idan | Frontend, MetaMask, penanganan error, unggah IPFS | `frontend/` |
+| C: Rifki | Dataset, manifest, split, CNN, SVM, evaluasi | `ai/` |
+| D: Sahwa | Backend Python, LLM, evaluasi LLM, laporan, video, slide | `backend/`, `laporan/` |
 
 Review silang: A mereview C, C mereview A, B mereview D, D mereview B. Tiap review dicatat di Pull Request atau log kontribusi.
 
@@ -192,7 +214,9 @@ Tanggal kalender mengikuti pengumuman dosen. Jika tertinggal, kurangi aset dan t
 | 7 | Sepolia, uji alur, keamanan | Belum |
 | 8 | Laporan dan pengumpulan | Belum |
 
-Catatan terbaru: [isi apa yang baru selesai, apa yang macet]
+Catatan terbaru: keputusan teknologi di bagian 2 sudah ditetapkan. Berikutnya: A uji skenario web dan metadata, B unggah IPFS, C skrip split dan manifest, D backend `/predict` dan `/pin` dengan data contoh.
+
+[isi apa yang baru selesai, apa yang macet]
 
 ## 10. Daftar issue awal
 

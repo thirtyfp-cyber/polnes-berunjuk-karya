@@ -27,10 +27,10 @@ Prinsip: AI hanya memberi **saran**. Kewenangan (kuota, peran, check-in) ditegak
 
 | Anggota | Area utama | Folder | Tanggung jawab |
 |---|---|---|---|
-| A: [nama, NIM] | Blockchain inti | `contracts/`, `test/`, `scripts/` | Kontrak, test, keamanan, deploy Sepolia, catatan gas |
-| B: [nama, NIM] | Web3 dan IPFS | `frontend/` | UI, MetaMask, penanganan error, unggah IPFS |
-| C: [nama, NIM] | AI model | `ai/` | Dataset, manifest, split, CNN, SVM, evaluasi |
-| D: [nama, NIM] | LLM, backend, dokumentasi | `backend/`, `laporan/` | API `/predict`, LLM, 10 skenario evaluasi, laporan, video, slide |
+| A: Fauzan [NIM] | Blockchain inti | `contracts/`, `test/`, `scripts/` | Kontrak, test, keamanan, deploy Sepolia, catatan gas |
+| B: Idan [NIM] | Web3 dan IPFS | `frontend/` | UI, MetaMask, penanganan error, unggah IPFS |
+| C: Rifki [NIM] | AI model | `ai/` | Dataset, manifest, split, CNN, SVM, evaluasi |
+| D: Sahwa [NIM] | LLM, backend, dokumentasi | `backend/`, `laporan/` | API `/predict`, LLM, 10 skenario evaluasi, laporan, video, slide |
 
 Semua anggota tetap memahami sisi AI dan Blockchain. Pasangan review silang:
 
@@ -62,8 +62,10 @@ polnes-berunjuk-karya/
 | Kontrak | Solidity ^0.8.20, OpenZeppelin Contracts 5.0.2, Hardhat 2 |
 | Standar token | ERC-721 (`ERC721URIStorage`) dengan `AccessControl` |
 | Web | HTML, JavaScript, Ethers.js 6.13.4, MetaMask |
-| Penyimpanan | IPFS dengan layanan pinning [pilih: Pinata atau lainnya] |
-| AI | Python, [TensorFlow/Keras atau PyTorch, putuskan bersama], scikit-learn |
+| Penyimpanan | IPFS dengan layanan pinning Pinata (paket gratis), diunggah lewat backend |
+| AI | Python 3.10 atau 3.11, TensorFlow/Keras, scikit-learn |
+| Backend | FastAPI, Uvicorn (port 8000) |
+| LLM | Gemini API (paket gratis), dengan deskripsi templat sebagai cadangan |
 | Jaringan | Hardhat lokal (chain ID 31337), lalu Sepolia untuk bukti akhir |
 
 ## 5. Prasyarat
@@ -89,6 +91,36 @@ Atur identitas Git masing-masing:
 git config --global user.name "Nama Kamu"
 git config --global user.email "email-github-kamu@contoh.com"
 ```
+
+## 6b. Persiapan per anggota
+
+Semua anggota mengerjakan di komputer masing-masing dan memakai asisten AI masing-masing. Langkah umum: clone repo, `git checkout -b nama-branch`, lalu ikuti bagian peran kalian.
+
+**A: Fauzan (Blockchain)**: `npm install`, `npx hardhat test`. Buat wallet Sepolia khusus latihan dan isi dari faucet. Simpan kunci hanya di `.env` lokal.
+
+**B: Idan (Frontend)**: `npm install`, jalankan `npx hardhat node`, deploy, lalu `npx serve frontend`. Unggah ke IPFS memanggil `POST http://localhost:8000/pin`, bukan langsung ke Pinata.
+
+**C: Rifki (AI)**:
+
+```powershell
+python -m venv .venv
+.venv\Scripts\activate
+pip install tensorflow scikit-learn pandas pillow matplotlib
+```
+
+Dataset dan model disimpan di Google Drive, di Git hanya `ai/manifest.csv` dan skrip.
+
+**D: Sahwa (Backend dan LLM)**:
+
+```powershell
+python -m venv .venv
+.venv\Scripts\activate
+pip install fastapi uvicorn python-multipart requests python-dotenv google-genai pillow
+copy .env.example .env
+uvicorn backend.main:app --reload --port 8000
+```
+
+Isi `.env` dengan kunci milik sendiri. Berkas `.env` tidak pernah di-commit.
 
 ## 7. Menjalankan secara lokal
 
