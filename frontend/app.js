@@ -9,8 +9,14 @@ function setStatus(msg, type) {
 }
 
 function pesanError(e) {
+  console.error(e);
   if (e.code === "ACTION_REJECTED") return "Transaksi ditolak di wallet.";
-  return e.reason || e.shortMessage || e.message || "Terjadi kesalahan.";
+  const dalam =
+    (e.error && e.error.message) ||
+    (e.info && e.info.error && e.info.error.message);
+  return (
+    e.reason || dalam || e.shortMessage || e.message || "Terjadi kesalahan."
+  );
 }
 
 async function kirimTx(fn, labelSukses) {
@@ -115,6 +121,49 @@ async function muatData() {
   }
   if (jumlah === 0) daftar.textContent = "Belum ada tiket.";
 }
+
+const BACKEND = "http://localhost:8000";
+
+async function unggahKeIpfs() {
+  const berkas = $("berkasPoster").files[0];
+  if (!berkas) {
+    setStatus("Pilih gambar poster dulu.", "err");
+    return;
+  }
+  try {
+    setStatus("Mengunggah poster ke IPFS...");
+    const fd = new FormData();
+    fd.append("file", berkas);
+    const r1 = await fetch(BACKEND + "/pin", { method: "POST", body: fd });
+    const d1 = await r1.json();
+    if (!r1.ok) throw new Error(d1.detail || "Unggah poster gagal.");
+
+    setStatus("Mengunggah metadata ke IPFS...");
+    const metadata = {
+      name: $("namaKarya").value.trim() || "Tiket Pameran",
+      description: $("deskKarya").value.trim(),
+      image: "ipfs://" + d1.cid,
+      category: "belum diklasifikasi",
+      ai_assisted: false,
+      metadata_version: "1.0",
+    };
+    const r2 = await fetch(BACKEND + "/pin", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(metadata),
+    });
+    const d2 = await r2.json();
+    if (!r2.ok) throw new Error(d2.detail || "Unggah metadata gagal.");
+
+    $("uriTiket").value = "ipfs://" + d2.cid;
+    $("hasilCid").textContent = `Poster: ${d1.cid} | Metadata: ${d2.cid}`;
+    setStatus("Berhasil diunggah ke IPFS. URI tiket sudah terisi.", "ok");
+  } catch (e) {
+    setStatus("Gagal unggah IPFS: " + (e.message || e), "err");
+  }
+}
+
+$("btnUnggah").onclick = unggahKeIpfs;
 
 $("btnConnect").onclick = connect;
 
