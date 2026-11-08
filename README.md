@@ -25,21 +25,21 @@ Prinsip: AI hanya memberi **saran**. Kewenangan (kuota, peran, check-in) ditegak
 
 ## 2. Anggota dan peran
 
-| Anggota | Area utama | Folder | Tanggung jawab |
-|---|---|---|---|
-| A: Fauzan [NIM] | Blockchain inti | `contracts/`, `test/`, `scripts/` | Kontrak, test, keamanan, deploy Sepolia, catatan gas |
-| B: Idan [NIM] | Web3 dan IPFS | `frontend/` | UI, MetaMask, penanganan error, unggah IPFS |
-| C: Rifki [NIM] | AI model | `ai/` | Dataset, manifest, split, CNN, SVM, evaluasi |
-| D: Sahwa [NIM] | LLM, backend, dokumentasi | `backend/`, `laporan/` | API `/predict`, LLM, 10 skenario evaluasi, laporan, video, slide |
+| Anggota         | Area utama                | Folder                            | Tanggung jawab                                                   |
+| --------------- | ------------------------- | --------------------------------- | ---------------------------------------------------------------- |
+| A: Fauzan [NIM] | Blockchain inti           | `contracts/`, `test/`, `scripts/` | Kontrak, test, keamanan, deploy Sepolia, catatan gas             |
+| B: Idan [NIM]   | Web3 dan IPFS             | `frontend/`                       | UI, MetaMask, penanganan error, unggah IPFS                      |
+| C: Rifki [NIM]  | AI model                  | `ai/`                             | Dataset, manifest, split, CNN, SVM, evaluasi                     |
+| D: Sahwa [NIM]  | LLM, backend, dokumentasi | `backend/`, `laporan/`            | API `/predict`, LLM, 10 skenario evaluasi, laporan, video, slide |
 
 Semua anggota tetap memahami sisi AI dan Blockchain. Pasangan review silang:
 
-| Pengulas | Yang direview |
-|---|---|
-| A | Pekerjaan C (split, metrik, training) |
-| C | Pekerjaan A (test kontrak) |
-| B | Pekerjaan D (format API, tampilan hasil AI) |
-| D | Pekerjaan B (alur wallet, pesan error) |
+| Pengulas | Yang direview                               |
+| -------- | ------------------------------------------- |
+| A        | Pekerjaan C (split, metrik, training)       |
+| C        | Pekerjaan A (test kontrak)                  |
+| B        | Pekerjaan D (format API, tampilan hasil AI) |
+| D        | Pekerjaan B (alur wallet, pesan error)      |
 
 ## 3. Struktur folder
 
@@ -57,16 +57,16 @@ polnes-berunjuk-karya/
 
 ## 4. Teknologi
 
-| Bagian | Teknologi |
-|---|---|
-| Kontrak | Solidity ^0.8.20, OpenZeppelin Contracts 5.0.2, Hardhat 2 |
-| Standar token | ERC-721 (`ERC721URIStorage`) dengan `AccessControl` |
-| Web | HTML, JavaScript, Ethers.js 6.13.4, MetaMask |
-| Penyimpanan | IPFS dengan layanan pinning Pinata (paket gratis), diunggah lewat backend |
-| AI | Python 3.10 atau 3.11, TensorFlow/Keras, scikit-learn |
-| Backend | FastAPI, Uvicorn (port 8000) |
-| LLM | Gemini API (paket gratis), dengan deskripsi templat sebagai cadangan |
-| Jaringan | Hardhat lokal (chain ID 31337), lalu Sepolia untuk bukti akhir |
+| Bagian        | Teknologi                                                                 |
+| ------------- | ------------------------------------------------------------------------- |
+| Kontrak       | Solidity ^0.8.20, OpenZeppelin Contracts 5.0.2, Hardhat 2                 |
+| Standar token | ERC-721 (`ERC721URIStorage`) dengan `AccessControl`                       |
+| Web           | HTML, JavaScript, Ethers.js 6.13.4, MetaMask                              |
+| Penyimpanan   | IPFS dengan layanan pinning Pinata (paket gratis), diunggah lewat backend |
+| AI            | Python 3.10 atau 3.11, TensorFlow/Keras, scikit-learn                     |
+| Backend       | FastAPI, Uvicorn (port 8000)                                              |
+| LLM           | Gemini API (paket gratis), dengan deskripsi templat sebagai cadangan      |
+| Jaringan      | Hardhat lokal (chain ID 31337), lalu Sepolia untuk bukti akhir            |
 
 ## 5. Prasyarat
 
@@ -143,20 +143,20 @@ Script deploy membuat `frontend/config.js` (alamat kontrak dan ABI) secara otoma
 
 Pengaturan MetaMask untuk mode lokal:
 
-| Isian | Nilai |
-|---|---|
-| Network name | Hardhat Lokal |
-| RPC URL | `http://127.0.0.1:8545` |
-| Chain ID | `31337` |
-| Currency symbol | ETH |
+| Isian           | Nilai                   |
+| --------------- | ----------------------- |
+| Network name    | Hardhat Lokal           |
+| RPC URL         | `http://127.0.0.1:8545` |
+| Chain ID        | `31337`                 |
+| Currency symbol | ETH                     |
 
 Akun latihan dari node:
 
-| Akun | Peran |
-|---|---|
-| Account #0 | Panitia dan admin |
-| Account #1 | Petugas check-in |
-| Account #2 dan #3 | Peserta |
+| Akun              | Peran             |
+| ----------------- | ----------------- |
+| Account #0        | Panitia dan admin |
+| Account #1        | Petugas check-in  |
+| Account #2 dan #3 | Peserta           |
 
 Setiap node lokal dimulai dari nol. Setelah node dijalankan ulang, di MetaMask pilih **Settings, Advanced, Clear activity tab data**, lalu deploy ulang.
 
@@ -215,35 +215,35 @@ Jangan pernah menyimpan di repositori: `.env`, private key, seed phrase, API key
 
 ## 11. Tautan bersama
 
-| Isi | Tautan |
-|---|---|
-| Folder Google Drive dataset | [isi tautan] |
-| Folder pengumpulan akhir | [isi tautan] |
-| Daftar issue | https://github.com/thirtyfp-cyber/polnes-berunjuk-karya/issues |
+| Isi                         | Tautan                                                         |
+| --------------------------- | -------------------------------------------------------------- |
+| Folder Google Drive dataset | [isi tautan]                                                   |
+| Folder pengumpulan akhir    | [isi tautan]                                                   |
+| Daftar issue                | https://github.com/thirtyfp-cyber/polnes-berunjuk-karya/issues |
 
 ## 12. Status pengerjaan
 
-| Fase | Isi | Status |
-|---|---|---|
-| 0 | Persiapan alat dan repo | Selesai |
-| 1 | Smart contract tiket | Selesai |
-| 2 | 19 test, coverage 100% | Selesai |
-| 3 | Frontend dan MetaMask | Berjalan |
-| 4 | IPFS (poster dan metadata) | Belum |
-| 5 | Dataset dan model AI (CNN, SVM) | Belum |
-| 6 | LLM dan integrasi AI ke web | Belum |
-| 7 | Deploy Sepolia, uji alur, uji pengguna, keamanan | Belum |
-| 8 | Laporan, video, slide, folder pengumpulan | Belum |
+| Fase | Isi                                              | Status   |
+| ---- | ------------------------------------------------ | -------- |
+| 0    | Persiapan alat dan repo                          | Selesai  |
+| 1    | Smart contract tiket                             | Selesai  |
+| 2    | 19 test, coverage 100%                           | Selesai  |
+| 3    | Frontend dan MetaMask                            | Berjalan |
+| 4    | IPFS (poster dan metadata)                       | Belum    |
+| 5    | Dataset dan model AI (CNN, SVM)                  | Belum    |
+| 6    | LLM dan integrasi AI ke web                      | Belum    |
+| 7    | Deploy Sepolia, uji alur, uji pengguna, keamanan | Belum    |
+| 8    | Laporan, video, slide, folder pengumpulan        | Belum    |
 
 ## 13. Bukti deployment (diisi saat Fase 7)
 
-| Isian | Nilai |
-|---|---|
-| Jaringan | Sepolia |
-| Chain ID | 11155111 |
-| Alamat kontrak | [isi] |
-| Transaksi deploy | [isi] |
-| gasUsed mint dan transfer | [isi] |
+| Isian                     | Nilai    |
+| ------------------------- | -------- |
+| Jaringan                  | Sepolia  |
+| Chain ID                  | 11155111 |
+| Alamat kontrak            | [isi]    |
+| Transaksi deploy          | [isi]    |
+| gasUsed mint dan transfer | [isi]    |
 
 ## 14. Bantuan AI dan integritas akademik
 
