@@ -104,18 +104,51 @@ async function muatData() {
     contract.filters.TicketIssued(null, null, account),
   );
   let jumlah = 0;
+  const GATEWAY = "https://gateway.pinata.cloud/ipfs/";
+  const keHttp = (u) => (u.startsWith("ipfs://") ? GATEWAY + u.slice(7) : u);
+
   for (const log of logs) {
     const tokenId = log.args[0];
     const pemilik = await contract.ownerOf(tokenId);
     if (pemilik.toLowerCase() !== account.toLowerCase()) continue;
     const dipakai = await contract.used(tokenId);
     const uri = await contract.tokenURI(tokenId);
+
+    let meta = null;
+    try {
+      const r = await fetch(keHttp(uri));
+      meta = await r.json();
+    } catch (e) {
+      meta = null;
+    }
+
     const div = document.createElement("div");
     div.className = "kartu";
-    div.textContent =
-      `Tiket #${tokenId} | zona ${log.args[1]} | ` +
+
+    if (meta && meta.image) {
+      const img = document.createElement("img");
+      img.src = keHttp(meta.image);
+      img.alt = meta.name || "Poster tiket";
+      img.style.maxWidth = "160px";
+      img.style.borderRadius = "8px";
+      img.style.display = "block";
+      div.appendChild(img);
+    }
+
+    const judul = document.createElement("div");
+    judul.textContent = `Tiket #${tokenId} | ${
+      meta && meta.name ? meta.name : "(metadata belum termuat)"
+    }`;
+    div.appendChild(judul);
+
+    const info = document.createElement("div");
+    info.className = "kecil";
+    info.textContent =
+      `Zona ${log.args[1]} | ` +
       (dipakai ? "SUDAH DIPAKAI" : "belum dipakai") +
       ` | ${uri}`;
+    div.appendChild(info);
+
     daftar.appendChild(div);
     jumlah++;
   }
