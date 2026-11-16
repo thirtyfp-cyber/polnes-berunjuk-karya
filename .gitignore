@@ -22,3 +22,6 @@ ai/dataset_lokal/
 .env
 .venv/
 __pycache__/
+
+dataset/
+*.keras
