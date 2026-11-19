@@ -21,6 +21,14 @@ from statistics import mean
 
 from PIL import Image
 
+for f in Path(r"D:\Tugas BC Projek\polnes-berunjuk-karya\dataset\siap").rglob("*.jpg"):
+    with Image.open(f) as im0:
+        im = im0.convert("RGBA")
+    fon = Image.new("RGB", im.size, (255, 255, 255))
+    fon.paste(im, mask=im.split()[-1])
+    fon.thumbnail((1024, 1024))
+    fon.save(f, "JPEG", quality=88)
+
 EKSTENSI = {".jpg", ".jpeg", ".png"}
 KANDIDAT = {
     "file": ["nama_file", "file", "filename", "path"],
