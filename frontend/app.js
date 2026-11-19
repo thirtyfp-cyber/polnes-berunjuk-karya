@@ -1,11 +1,28 @@
-const cfg = window.APP_CONFIG;
-let provider, signer, contract, account;
-const $ = (id) => document.getElementById(id);
+// Frontend Polnes Berunjuk Karya. Mendukung beberapa jaringan lewat window.APP_CONFIGS
+// (diisi oleh frontend/config.localhost.js dan frontend/config.sepolia.js hasil scripts/deploy.js).
+const CONFIGS = window.APP_CONFIGS || {};
+const BACKEND = "http://localhost:8000";
+const GATEWAY = "https://gateway.pinata.cloud/ipfs/";
+const NAMA_JARINGAN = { 31337: "Hardhat Lokal", 11155111: "Sepolia" };
+const EXPLORER_TX = { 11155111: "https://sepolia.etherscan.io/tx/" };
 
-function setStatus(msg, type) {
+let provider, signer, contract, account, cfg;
+const $ = (id) => document.getElementById(id);
+const keHttp = (u) => (u.startsWith("ipfs://") ? GATEWAY + u.slice(7) : u);
+
+function setStatus(msg, type, linkUrl) {
   const s = $("status");
   s.textContent = msg;
   s.className = type || "";
+  if (linkUrl) {
+    s.appendChild(document.createTextNode(" "));
+    const a = document.createElement("a");
+    a.href = linkUrl;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = "lihat di Etherscan";
+    s.appendChild(a);
+  }
 }
 
 function pesanError(e) {
@@ -14,9 +31,7 @@ function pesanError(e) {
   const dalam =
     (e.error && e.error.message) ||
     (e.info && e.info.error && e.info.error.message);
-  return (
-    e.reason || dalam || e.shortMessage || e.message || "Terjadi kesalahan."
-  );
+  return e.reason || dalam || e.shortMessage || e.message || "Terjadi kesalahan.";
 }
 
 async function kirimTx(fn, labelSukses) {
@@ -25,9 +40,11 @@ async function kirimTx(fn, labelSukses) {
     const tx = await fn();
     setStatus("Transaksi dikirim, menunggu konfirmasi...");
     const receipt = await tx.wait();
+    const base = EXPLORER_TX[cfg.chainId];
     setStatus(
       `${labelSukses} (blok ${receipt.blockNumber}, gasUsed ${receipt.gasUsed})`,
       "ok",
+      base ? base + receipt.hash : null
     );
     await muatData();
   } catch (e) {
@@ -46,39 +63,50 @@ async function connect() {
     signer = await provider.getSigner();
     account = await signer.getAddress();
     const net = await provider.getNetwork();
+    const id = Number(net.chainId);
     $("akun").textContent = account;
-    $("jaringan").textContent = "chainId " + net.chainId;
+    $("jaringan").textContent = (NAMA_JARINGAN[id] || "jaringan tidak dikenal") + " (chainId " + id + ")";
 
-    if (Number(net.chainId) !== cfg.chainId) {
+    cfg = CONFIGS[id];
+    if (!cfg) {
       $("app").hidden = true;
       setStatus(
-        `Jaringan salah. Pindah ke chainId ${cfg.chainId} di MetaMask.`,
-        "err",
+        "Jaringan tidak didukung atau kontrak belum di-deploy di sini. Pilih Hardhat Lokal (31337) atau Sepolia (11155111).",
+        "err"
       );
       return;
     }
-    contract = new ethers.Contract(cfg.address, cfg.abi.abi, signer);
+    contract = new ethers.Contract(cfg.address, cfg.abi, signer);
     $("app").hidden = false;
-    setStatus("Terhubung.", "ok");
+    setStatus("Terhubung ke " + (NAMA_JARINGAN[id] || id) + ".", "ok");
     await muatData();
   } catch (e) {
     setStatus("Gagal terhubung: " + pesanError(e), "err");
   }
 }
 
+// Baca log dari blok deploy. Bila penyedia RPC menolak rentang besar, baca per potongan.
+async function ambilLog(filter) {
+  const dari = cfg.deployBlock || 0;
+  try {
+    return await contract.queryFilter(filter, dari);
+  } catch (e) {
+    console.warn("Rentang log penuh ditolak, membaca per potongan:", e);
+    const akhir = await provider.getBlockNumber();
+    const hasil = [];
+    for (let a = dari; a <= akhir; a += 2000) {
+      const b = Math.min(a + 1999, akhir);
+      hasil.push(...(await contract.queryFilter(filter, a, b)));
+    }
+    return hasil;
+  }
+}
+
 async function muatData() {
-  const isPanitia = await contract.hasRole(
-    await contract.PANITIA_ROLE(),
-    account,
-  );
-  const isPetugas = await contract.hasRole(
-    await contract.PETUGAS_ROLE(),
-    account,
-  );
+  const isPanitia = await contract.hasRole(await contract.PANITIA_ROLE(), account);
+  const isPetugas = await contract.hasRole(await contract.PETUGAS_ROLE(), account);
   $("peran").textContent =
-    [isPanitia && "Panitia", isPetugas && "Petugas"]
-      .filter(Boolean)
-      .join(", ") || "Peserta";
+    [isPanitia && "Panitia", isPetugas && "Petugas"].filter(Boolean).join(", ") || "Peserta";
   $("panelPanitia").hidden = !isPanitia;
   $("panelPetugas").hidden = !isPetugas;
 
@@ -100,12 +128,15 @@ async function muatData() {
   // Tiket milik akun ini
   const daftar = $("tiketSaya");
   daftar.replaceChildren();
-  const logs = await contract.queryFilter(
-    contract.filters.TicketIssued(null, null, account),
-  );
+  let logs = [];
+  try {
+    logs = await ambilLog(contract.filters.TicketIssued(null, null, account));
+  } catch (e) {
+    console.error(e);
+    daftar.textContent = "Gagal membaca riwayat tiket: " + pesanError(e);
+    return;
+  }
   let jumlah = 0;
-  const GATEWAY = "https://gateway.pinata.cloud/ipfs/";
-  const keHttp = (u) => (u.startsWith("ipfs://") ? GATEWAY + u.slice(7) : u);
 
   for (const log of logs) {
     const tokenId = log.args[0];
@@ -119,6 +150,7 @@ async function muatData() {
       const r = await fetch(keHttp(uri));
       meta = await r.json();
     } catch (e) {
+      console.error("Gagal memuat metadata:", uri, e);
       meta = null;
     }
 
@@ -136,17 +168,13 @@ async function muatData() {
     }
 
     const judul = document.createElement("div");
-    judul.textContent = `Tiket #${tokenId} | ${
-      meta && meta.name ? meta.name : "(metadata belum termuat)"
-    }`;
+    judul.textContent = `Tiket #${tokenId} | ${meta && meta.name ? meta.name : "(metadata belum termuat)"}`;
     div.appendChild(judul);
 
     const info = document.createElement("div");
     info.className = "kecil";
     info.textContent =
-      `Zona ${log.args[1]} | ` +
-      (dipakai ? "SUDAH DIPAKAI" : "belum dipakai") +
-      ` | ${uri}`;
+      `Zona ${log.args[1]} | ` + (dipakai ? "SUDAH DIPAKAI" : "belum dipakai") + ` | ${uri}`;
     div.appendChild(info);
 
     daftar.appendChild(div);
@@ -154,8 +182,6 @@ async function muatData() {
   }
   if (jumlah === 0) daftar.textContent = "Belum ada tiket.";
 }
-
-const BACKEND = "http://localhost:8000";
 
 async function unggahKeIpfs() {
   const berkas = $("berkasPoster").files[0];
@@ -196,9 +222,8 @@ async function unggahKeIpfs() {
   }
 }
 
-$("btnUnggah").onclick = unggahKeIpfs;
-
 $("btnConnect").onclick = connect;
+$("btnUnggah").onclick = unggahKeIpfs;
 
 $("btnBuatZona").onclick = () => {
   const nama = $("namaZona").value.trim();
@@ -213,21 +238,13 @@ $("btnTerbit").onclick = () => {
     return;
   }
   kirimTx(
-    () =>
-      contract.issueTicket(
-        penerima,
-        $("idZona").value || 0,
-        $("uriTiket").value,
-      ),
-    "Tiket diterbitkan",
+    () => contract.issueTicket(penerima, $("idZona").value || 0, $("uriTiket").value),
+    "Tiket diterbitkan"
   );
 };
 
 $("btnCheckin").onclick = () => {
-  kirimTx(
-    () => contract.checkIn($("idCheckin").value || 0),
-    "Check-in berhasil",
-  );
+  kirimTx(() => contract.checkIn($("idCheckin").value || 0), "Check-in berhasil");
 };
 
 if (window.ethereum) {
