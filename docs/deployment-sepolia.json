@@ -1,0 +1,19 @@
+{
+  "jaringan": "sepolia",
+  "chainId": 11155111,
+  "alamatKontrak": "0x27e0782AcF17e7D0609D50C44748EEc2b9b2364A",
+  "deployer": "0xC6E1803ebc6c286dcB2a94B32d8fC60bcA4430f4",
+  "petugas": "0xAfDC2726eaF501696F9b3F3642A366DB117657eD",
+  "txDeploy": "0xcea74b408841e0945bedbe8786fb26e065d1204f9e16e9b4643a5a56924538d0",
+  "blokDeploy": 12165012,
+  "gasUsed": {
+    "deploy": "21951989",
+    "grantRolePetugas": "134079",
+    "createEvent": [
+      "465638",
+      "367718",
+      "367814"
+    ]
+  },
+  "dicatatPada": "2026-11-19T00:38:38.218Z"
+}
