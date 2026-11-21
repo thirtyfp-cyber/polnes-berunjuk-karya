@@ -1,6 +1,6 @@
 # Catatan AI: percobaan 1 (dataset belum final)
 
-Tanggal: [isi]
+Tanggal: [17 november 2026]
 Data: 96 gambar (fotografi 36, ilustrasi 30, poster 30), split per grup.
 Split: train 48, val 16, test 32. Seed 42.
 Model: MobileNetV2 transfer learning, input 224, dua konfigurasi.
