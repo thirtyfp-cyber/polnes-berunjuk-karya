@@ -19,6 +19,8 @@ from dotenv import load_dotenv
 from fastapi import FastAPI, File, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from PIL import Image
+from ai_router import router as ai_router
+from llm_router import router as llm_router
 
 # Baca .env di root repo, lalu .env di folder backend (kalau ada).
 # Rahasia hanya dari .env lokal, tidak pernah ditulis di kode.
@@ -33,10 +35,19 @@ PINATA_JSON_URL = "https://api.pinata.cloud/pinning/pinJSONToIPFS"
 KELAS = ["ilustrasi", "fotografi", "poster_desain"]
 
 app = FastAPI(title="Polnes Berunjuk Karya - Backend", version="0.1.0")
+app.include_router(ai_router)
+app = FastAPI(title="Polnes Berunjuk Karya - Backend", version="0.1.0")
+app.include_router(ai_router)
+app.include_router(llm_router)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],
+    allow_origins=[
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
+        "http://localhost:5500",
+        "http://127.0.0.1:5500",
+    ],
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -47,7 +58,7 @@ def health():
     return {"status": "ok"}
 
 
-@app.post("/predict")
+@app.post("/predict-contoh")
 async def predict(file: UploadFile = File(...)):
     """Respons mengikuti format di KONTEKS_PROYEK bagian 5.
 

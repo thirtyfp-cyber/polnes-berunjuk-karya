@@ -7,6 +7,9 @@ const NAMA_JARINGAN = { 31337: "Hardhat Lokal", 11155111: "Sepolia" };
 const EXPLORER_TX = { 11155111: "https://sepolia.etherscan.io/tx/" };
 
 let provider, signer, contract, account, cfg;
+let cnnDipakai = false;
+let llmDipakai = false;
+
 const $ = (id) => document.getElementById(id);
 const keHttp = (u) => (u.startsWith("ipfs://") ? GATEWAY + u.slice(7) : u);
 
@@ -31,7 +34,9 @@ function pesanError(e) {
   const dalam =
     (e.error && e.error.message) ||
     (e.info && e.info.error && e.info.error.message);
-  return e.reason || dalam || e.shortMessage || e.message || "Terjadi kesalahan.";
+  return (
+    e.reason || dalam || e.shortMessage || e.message || "Terjadi kesalahan."
+  );
 }
 
 async function kirimTx(fn, labelSukses) {
@@ -44,7 +49,7 @@ async function kirimTx(fn, labelSukses) {
     setStatus(
       `${labelSukses} (blok ${receipt.blockNumber}, gasUsed ${receipt.gasUsed})`,
       "ok",
-      base ? base + receipt.hash : null
+      base ? base + receipt.hash : null,
     );
     await muatData();
   } catch (e) {
@@ -65,14 +70,15 @@ async function connect() {
     const net = await provider.getNetwork();
     const id = Number(net.chainId);
     $("akun").textContent = account;
-    $("jaringan").textContent = (NAMA_JARINGAN[id] || "jaringan tidak dikenal") + " (chainId " + id + ")";
+    $("jaringan").textContent =
+      (NAMA_JARINGAN[id] || "jaringan tidak dikenal") + " (chainId " + id + ")";
 
     cfg = CONFIGS[id];
     if (!cfg) {
       $("app").hidden = true;
       setStatus(
         "Jaringan tidak didukung atau kontrak belum di-deploy di sini. Pilih Hardhat Lokal (31337) atau Sepolia (11155111).",
-        "err"
+        "err",
       );
       return;
     }
@@ -103,10 +109,18 @@ async function ambilLog(filter) {
 }
 
 async function muatData() {
-  const isPanitia = await contract.hasRole(await contract.PANITIA_ROLE(), account);
-  const isPetugas = await contract.hasRole(await contract.PETUGAS_ROLE(), account);
+  const isPanitia = await contract.hasRole(
+    await contract.PANITIA_ROLE(),
+    account,
+  );
+  const isPetugas = await contract.hasRole(
+    await contract.PETUGAS_ROLE(),
+    account,
+  );
   $("peran").textContent =
-    [isPanitia && "Panitia", isPetugas && "Petugas"].filter(Boolean).join(", ") || "Peserta";
+    [isPanitia && "Panitia", isPetugas && "Petugas"]
+      .filter(Boolean)
+      .join(", ") || "Peserta";
   $("panelPanitia").hidden = !isPanitia;
   $("panelPetugas").hidden = !isPetugas;
 
@@ -168,19 +182,97 @@ async function muatData() {
     }
 
     const judul = document.createElement("div");
-    judul.textContent = `Tiket #${tokenId} | ${meta && meta.name ? meta.name : "(metadata belum termuat)"}`;
+    judul.textContent = `Tiket #${tokenId} | ${
+      meta && meta.name ? meta.name : "(metadata belum termuat)"
+    }`;
     div.appendChild(judul);
 
     const info = document.createElement("div");
     info.className = "kecil";
     info.textContent =
-      `Zona ${log.args[1]} | ` + (dipakai ? "SUDAH DIPAKAI" : "belum dipakai") + ` | ${uri}`;
+      `Zona ${log.args[1]} | ` +
+      (dipakai ? "SUDAH DIPAKAI" : "belum dipakai") +
+      ` | ${uri}`;
     div.appendChild(info);
 
     daftar.appendChild(div);
     jumlah++;
   }
   if (jumlah === 0) daftar.textContent = "Belum ada tiket.";
+}
+
+async function mintaSaranAi() {
+  const berkas = $("berkasPoster").files[0];
+  if (!berkas) {
+    setStatus("Pilih gambar poster dulu sebelum meminta saran AI.", "err");
+    return;
+  }
+  try {
+    setStatus("Meminta saran kategori dari model CNN...");
+    $("hasilAi").textContent = "Memproses gambar...";
+    const fd = new FormData();
+    fd.append("file", berkas);
+    const r = await fetch(BACKEND + "/predict", { method: "POST", body: fd });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.detail || "Prediksi AI gagal.");
+
+    const persen = (d.confidence * 100).toFixed(2);
+    $(
+      "hasilAi",
+    ).textContent = `Saran CNN: ${d.kategori} (confidence ${persen}%, model ${d.model_versi})`;
+    $("kategoriKarya").value = d.kategori;
+    cnnDipakai = true;
+    setStatus(
+      `Saran kategori: ${d.kategori} (${persen}%). Silakan tinjau atau ubah kategori jika perlu.`,
+      "ok",
+    );
+  } catch (e) {
+    $("hasilAi").textContent =
+      "Saran kategori gagal dimuat. Silakan pilih kategori manual.";
+    setStatus("Gagal meminta saran kategori: " + (e.message || e), "err");
+  }
+}
+
+async function mintaSaranDeskripsi() {
+  const judul = $("namaKarya").value.trim();
+  if (!judul) {
+    setStatus(
+      "Isi judul karya dulu sebelum meminta draf deskripsi LLM.",
+      "err",
+    );
+    return;
+  }
+  try {
+    setStatus("Menyusun draf deskripsi dari fakta panitia...");
+    $("hasilLlm").textContent = "Menyusun draf deskripsi...";
+    const payload = {
+      judul: judul,
+      kategori: $("kategoriKarya").value,
+      pembuat: $("pembuatKarya").value.trim(),
+      fakta: $("faktaKarya").value.trim(),
+    };
+    const r = await fetch(BACKEND + "/describe", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.detail || "Gagal menyusun deskripsi.");
+
+    $("deskKarya").value = d.deskripsi;
+    $(
+      "hasilLlm",
+    ).textContent = `Sumber: ${d.model_versi} | ${d.catatan_tinjauan}`;
+    llmDipakai = d.sumber === "gemini";
+    setStatus(
+      "Draf deskripsi terisi. Panitia wajib memeriksa fakta sebelum mengunggah ke IPFS.",
+      "ok",
+    );
+  } catch (e) {
+    $("hasilLlm").textContent =
+      "Layanan LLM gagal. Silakan tulis deskripsi secara manual.";
+    setStatus("Gagal menyusun draf deskripsi: " + (e.message || e), "err");
+  }
 }
 
 async function unggahKeIpfs() {
@@ -202,8 +294,9 @@ async function unggahKeIpfs() {
       name: $("namaKarya").value.trim() || "Tiket Pameran",
       description: $("deskKarya").value.trim(),
       image: "ipfs://" + d1.cid,
-      category: "belum diklasifikasi",
-      ai_assisted: false,
+      category: $("kategoriKarya").value,
+      creator: $("pembuatKarya").value.trim() || "Tidak disebutkan",
+      ai_assisted: cnnDipakai || llmDipakai,
       metadata_version: "1.0",
     };
     const r2 = await fetch(BACKEND + "/pin", {
@@ -222,7 +315,15 @@ async function unggahKeIpfs() {
   }
 }
 
+$("berkasPoster").onchange = () => {
+  cnnDipakai = false;
+  $("hasilAi").textContent = "";
+  $("kategoriKarya").value = "belum diklasifikasi";
+};
+
 $("btnConnect").onclick = connect;
+$("btnSaranAi").onclick = mintaSaranAi;
+$("btnSaranDeskripsi").onclick = mintaSaranDeskripsi;
 $("btnUnggah").onclick = unggahKeIpfs;
 
 $("btnBuatZona").onclick = () => {
@@ -238,13 +339,21 @@ $("btnTerbit").onclick = () => {
     return;
   }
   kirimTx(
-    () => contract.issueTicket(penerima, $("idZona").value || 0, $("uriTiket").value),
-    "Tiket diterbitkan"
+    () =>
+      contract.issueTicket(
+        penerima,
+        $("idZona").value || 0,
+        $("uriTiket").value,
+      ),
+    "Tiket diterbitkan",
   );
 };
 
 $("btnCheckin").onclick = () => {
-  kirimTx(() => contract.checkIn($("idCheckin").value || 0), "Check-in berhasil");
+  kirimTx(
+    () => contract.checkIn($("idCheckin").value || 0),
+    "Check-in berhasil",
+  );
 };
 
 if (window.ethereum) {

@@ -31,9 +31,16 @@
         padding: 6px 12px;
         cursor: pointer;
       }
-      input {
+      input,
+      select,
+      textarea {
         padding: 6px;
         margin: 4px 4px 4px 0;
+        font-family: inherit;
+      }
+      textarea {
+        width: 100%;
+        box-sizing: border-box;
       }
       #status {
         padding: 8px 12px;
@@ -80,13 +87,48 @@
           <input id="kuotaZona" type="number" min="1" placeholder="Kuota" />
           <button id="btnBuatZona">Buat zona</button>
         </div>
+        <hr />
         <div>
-          <input id="berkasPoster" type="file" accept="image/*" />
-          <input id="namaKarya" placeholder="Judul karya" />
-          <input id="deskKarya" size="40" placeholder="Deskripsi karya" />
-          <button id="btnUnggah">Unggah ke IPFS</button>
+          <div>
+            <input id="berkasPoster" type="file" accept="image/*" />
+            <button id="btnSaranAi" type="button">Saran Kategori (CNN)</button>
+          </div>
+          <div id="hasilAi" class="kecil"></div>
+          <div>
+            <label class="kecil" for="kategoriKarya">Kategori final:</label>
+            <select id="kategoriKarya">
+              <option value="belum diklasifikasi">belum diklasifikasi</option>
+              <option value="fotografi">fotografi</option>
+              <option value="ilustrasi">ilustrasi</option>
+              <option value="poster">poster</option>
+            </select>
+            <input id="namaKarya" placeholder="Judul karya" />
+            <input id="pembuatKarya" placeholder="Pembuat / sumber izin" />
+          </div>
+          <div>
+            <input
+              id="faktaKarya"
+              size="52"
+              placeholder="Fakta singkat karya (untuk draf LLM)"
+            />
+            <button id="btnSaranDeskripsi" type="button">
+              Saran Deskripsi (LLM)
+            </button>
+          </div>
+          <div id="hasilLlm" class="kecil"></div>
+          <div>
+            <textarea
+              id="deskKarya"
+              rows="3"
+              placeholder="Deskripsi final karya (tinjau atau edit draf AI di sini sebelum unggah ke IPFS)"
+            ></textarea>
+          </div>
+          <div>
+            <button id="btnUnggah">Unggah ke IPFS</button>
+          </div>
           <div id="hasilCid" class="kecil"></div>
         </div>
+        <hr />
         <div>
           <input
             id="penerima"
