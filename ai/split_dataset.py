@@ -1,50 +1,66 @@
-import pandas as pd
+import argparse
 import random
+from pathlib import Path
 
-def buat_split():
-    # 1. Baca data manifest
-    df = pd.read_csv('manifest.csv')
-    
-    # Kosongkan kolom split jika sebelumnya sudah ada isinya
-    df['split'] = 'train' 
+import pandas as pd
 
-    # 2. Dapatkan daftar grup unik
-    grup_unik = df['grup'].dropna().unique().tolist()
-    
-    # Acak urutan grup agar hasil split bervariasi setiap kali dieksekusi ulang
-    random.seed(42) # Hapus atau ubah angka ini untuk variasi acakan lain
-    random.shuffle(grup_unik)
 
-    # 3. Hitungan target untuk test set
-    test_counts = {'ilustrasi': 0, 'fotografi': 0, 'poster_desain': 0}
+def buat_split(manifest_path, seed=42, min_test_per_class=10, min_test_total=30):
+    df = pd.read_csv(manifest_path, dtype=str, keep_default_na=False)
+    required = {"nama_file", "kelas", "grup"}
+    missing = required - set(df.columns)
+    if missing:
+        raise SystemExit(f"Kolom wajib hilang: {sorted(missing)}")
+    if df.empty:
+        raise SystemExit("Manifest kosong.")
+
+    for col in ["nama_file", "kelas", "grup", "split"]:
+        if col in df.columns:
+            df[col] = df[col].astype(str).str.strip()
+
+    df["split"] = "train"
+    grup_unik = [g for g in df["grup"].dropna().unique().tolist() if g]
+    random.Random(seed).shuffle(grup_unik)
+
+    test_counts = {k: 0 for k in sorted(df["kelas"].unique())}
     test_groups = []
-
-    # 4. Loop per grup dan alokasikan ke test set sampai target terpenuhi
     for grup in grup_unik:
-        # Cek apakah kuota minimal test set sudah terpenuhi (10 per kelas, total >= 30)
-        cek_kuota_kelas = all(count >= 10 for count in test_counts.values())
-        cek_kuota_total = sum(test_counts.values()) >= 30
-        
-        if cek_kuota_kelas and cek_kuota_total:
-            break # Berhenti jika syarat test set sudah lengkap
-            
-        gambar_grup = df[df['grup'] == grup]
+        cek_kelas = all(test_counts.get(k, 0) >= min_test_per_class for k in test_counts)
+        cek_total = sum(test_counts.values()) >= min_test_total
+        if cek_kelas and cek_total:
+            break
         test_groups.append(grup)
-        
-        # Tambahkan ke penghitung kelas
-        for kelas in gambar_grup['kelas']:
+        for kelas in df.loc[df["grup"] == grup, "kelas"]:
             if kelas in test_counts:
                 test_counts[kelas] += 1
 
-    # 5. Terapkan hasil ke DataFrame
-    df.loc[df['grup'].isin(test_groups), 'split'] = 'test'
+    df.loc[df["grup"].isin(test_groups), "split"] = "test"
 
-    # 6. Simpan kembali ke manifest.csv
-    df.to_csv('manifest.csv', index=False)
-    
-    # Tampilkan ringkasan
+    leaked = df.groupby("grup")["split"].nunique()
+    leaked = leaked[leaked > 1]
+    if not leaked.empty:
+        raise SystemExit(f"Grup bocor antar split: {leaked.index.tolist()}")
+
+    test_df = df[df["split"] == "test"]
+    for kelas, n in test_counts.items():
+        got = int((test_df["kelas"] == kelas).sum())
+        if got < min_test_per_class:
+            print(f"WARNING: test kelas '{kelas}' hanya {got} (<{min_test_per_class})")
+    if len(test_df) < min_test_total:
+        print(f"WARNING: total test hanya {len(test_df)} (<{min_test_total})")
+
+    df.to_csv(manifest_path, index=False)
+    print(f"Manifest: {manifest_path}")
     print("Distribusi Data (Train vs Test):")
-    print(pd.crosstab(df['kelas'], df['split']))
+    print(pd.crosstab(df["kelas"], df["split"]))
+    print(f"grup_bocor= {df.groupby('grup')['split'].nunique().gt(1).sum()}")
+
 
 if __name__ == "__main__":
-    buat_split()
+    parser = argparse.ArgumentParser(description="Split manifest train/test berbasis grup.")
+    parser.add_argument("--manifest", default="manifest.csv")
+    parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--min-test-per-class", type=int, default=10)
+    parser.add_argument("--min-test-total", type=int, default=30)
+    args = parser.parse_args()
+    buat_split(Path(args.manifest), args.seed, args.min_test_per_class, args.min_test_total)

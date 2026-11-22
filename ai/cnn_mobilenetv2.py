@@ -3,11 +3,12 @@ import time
 import numpy as np
 import pandas as pd
 import tensorflow as tf
-from tensorflow.keras.preprocessing.image import ImageDataGenerator
-from tensorflow.keras.applications import MobileNetV2
-from tensorflow.keras.layers import Dense, GlobalAveragePooling2D, Dropout
-from tensorflow.keras.models import Model
-from sklearn.metrics import classification_report, confusion_matrix, accuracy_score, f1_score
+from keras.applications import MobileNetV2
+from keras.layers import Dense, Dropout, GlobalAveragePooling2D
+from keras.models import Model
+from sklearn.metrics import accuracy_score, classification_report, confusion_matrix, f1_score
+
+ImageDataGenerator = tf.keras.preprocessing.image.ImageDataGenerator
 
 def main():
     print("Membaca manifest.csv...")

@@ -18,3 +18,15 @@ ignition/deployments/chain-31337
 
 # Dataset AI lokal
 ai/dataset_lokal/
+
+# Python virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# AI generated training pool and reports
+ai/dataset_lokal_trainpool/
+ai/reports/
