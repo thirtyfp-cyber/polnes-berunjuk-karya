@@ -83,6 +83,7 @@ async function connect() {
       return;
     }
     contract = new ethers.Contract(cfg.address, cfg.abi, signer);
+    $("kontrak").textContent = cfg.address;
     $("app").hidden = false;
     setStatus("Terhubung ke " + (NAMA_JARINGAN[id] || id) + ".", "ok");
     await muatData();
