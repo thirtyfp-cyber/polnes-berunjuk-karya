@@ -66,7 +66,7 @@ Tidak termasuk di repositori: `.env`, kunci, `node_modules`, dataset gambar (ber
 | Node.js | v24.20.0 |
 | Python | 3.12.10 (lingkungan `backend/.venv312`) |
 | TensorFlow | 2.21.0 |
-| FastAPI dan Uvicorn | 0.165.0 dan 0.54.0 |
+| FastAPI dan Uvicorn | 0.165.0 dan 0.55.0 |
 | google-genai | 3.6.1 |
 | Solidity | ^0.8.20, OpenZeppelin Contracts 5.0.2, Hardhat 2 |
 | Ethers.js | 6.13.4 (dimuat dari CDN pada `frontend/index.html`) |
