@@ -1,80 +1,82 @@
 # Polnes Berunjuk Karya: Tiket NFT Pameran Kampus
 
-Tiket NFT Pameran Kampus dengan Klasifikasi Karya Berbasis CNN dan Deskripsi Otomatis LLM.
+Tiket NFT pameran kampus dengan klasifikasi karya berbasis CNN dan deskripsi otomatis berbasis LLM.
 
 Proyek akhir terpadu mata kuliah **Kecerdasan Buatan** dan **Teknologi Blockchain (TIM4201)**, D4 Teknik Informatika Multimedia, Politeknik Negeri Samarinda. Dosen pengampu: Muhammad Farman Andrijasa.
 
-> **Catatan:** "Polnes Berunjuk Karya" adalah acara **simulasi** untuk proyek akhir. Bukan kegiatan resmi Politeknik Negeri Samarinda. Seluruh transaksi memakai aset latihan di jaringan lokal dan testnet Sepolia.
+> **Catatan:** "Polnes Berunjuk Karya" adalah acara **simulasi** untuk proyek akhir, bukan kegiatan resmi Politeknik Negeri Samarinda. Seluruh transaksi memakai aset latihan di jaringan lokal dan testnet Sepolia.
 
-Repositori: https://github.com/thirtyfp-cyber/polnes-berunjuk-karya
-
----
+- Repositori: https://github.com/thirtyfp-cyber/polnes-berunjuk-karya
+- Versi rilis atau commit yang dikumpulkan: `[ISI: hasil git rev-parse --short HEAD]`
 
 ## 1. Ringkasan
 
-Panitia mengunggah foto karya pameran. CNN menyarankan kategori karya (zona), dan LLM menyusun draf deskripsi. Panitia meninjau hasilnya, lalu poster dan metadata diunggah ke IPFS. Panitia menandatangani transaksi di MetaMask, dan kontrak ERC-721 menerbitkan tiket dengan kuota per zona. Petugas melakukan check-in, dan tiket yang sudah dipakai ditolak.
-
-Alur utama:
+Panitia memilih gambar karya. CNN menyarankan kategori (fotografi, ilustrasi, poster), dan LLM menyusun draf deskripsi dari fakta singkat panitia. Panitia meninjau dan boleh mengubah keduanya. Gambar dan metadata final diunggah ke IPFS lewat backend, lalu panitia menandatangani transaksi di MetaMask. Kontrak ERC-721 menerbitkan tiket dengan kuota per zona. Petugas melakukan check-in, dan check-in kedua pada tiket yang sama ditolak.
 
 ```
-Unggah karya -> CNN + LLM -> tinjau panitia -> IPFS (CID) -> tanda tangan MetaMask
--> kontrak menerbitkan tiket -> peserta verifikasi -> petugas check-in -> tiket sama ditolak
+Pilih karya -> saran CNN + draf LLM -> tinjauan panitia -> IPFS (CID)
+-> tanda tangan MetaMask -> kontrak menerbitkan tiket -> peserta melihat tiket
+-> petugas check-in -> check-in kedua ditolak
 ```
 
-Prinsip: AI hanya memberi **saran**. Kewenangan (kuota, peran, check-in) ditegakkan oleh **kontrak**, bukan oleh hasil AI atau tombol di UI.
+Prinsip: AI hanya memberi **saran**. Kewenangan (peran, kuota, sekali pakai) ditegakkan oleh **kontrak**, bukan oleh hasil AI atau tombol di UI. Tampilan "Tiket saya" menampilkan dan memverifikasi aset milik akun yang tersambung. Galeri publik seluruh tiket tidak dikerjakan (lihat laporan, bagian 1.4 dan 6.4).
 
-## 2. Anggota dan peran
+## 2. Fitur
 
-| Anggota         | Area utama                | Folder                            | Tanggung jawab                                                   |
-| --------------- | ------------------------- | --------------------------------- | ---------------------------------------------------------------- |
-| A: Fauzan [NIM] | Blockchain inti           | `contracts/`, `test/`, `scripts/` | Kontrak, test, keamanan, deploy Sepolia, catatan gas             |
-| B: Idan [NIM]   | Web3 dan IPFS             | `frontend/`                       | UI, MetaMask, penanganan error, unggah IPFS                      |
-| C: Rifki [NIM]  | AI model                  | `ai/`                             | Dataset, manifest, split, CNN, SVM, evaluasi                     |
-| D: Sahwa [NIM]  | LLM, backend, dokumentasi | `backend/`, `laporan/`            | API `/predict`, LLM, 10 skenario evaluasi, laporan, video, slide |
+| Bagian | Fitur |
+| --- | --- |
+| Kontrak | ERC-721 dengan `AccessControl` (peran panitia dan petugas), zona berkuota, check-in sekali pakai, event |
+| Test | 19 automated test, coverage 100% pada `TiketPameran.sol` |
+| AI | CNN MobileNetV2 (transfer learning) dan pembanding SVM pada split yang sama; evaluasi test 45 gambar |
+| LLM | Draf deskripsi (Gemini, dengan templat sebagai cadangan) dan penanda bantuan AI di metadata |
+| Web3 | MetaMask dan Ethers.js, penanganan jaringan salah, penolakan wallet, dan status transaksi |
+| IPFS | Gambar dan metadata diunggah ke Pinata lewat backend; metadata menyimpan kategori, pembuat, dan `ai_assisted` |
+| Deployment | Hardhat lokal (chain ID 31337) dan Sepolia (chain ID 11155111), dengan konfigurasi per jaringan |
 
-Semua anggota tetap memahami sisi AI dan Blockchain. Pasangan review silang:
+## 3. Hasil ringkas
 
-| Pengulas | Yang direview                               |
-| -------- | ------------------------------------------- |
-| A        | Pekerjaan C (split, metrik, training)       |
-| C        | Pekerjaan A (test kontrak)                  |
-| B        | Pekerjaan D (format API, tampilan hasil AI) |
-| D        | Pekerjaan B (alur wallet, pesan error)      |
+- CNN: accuracy 66,7% dan macro-F1 0,643 pada 45 gambar test. SVM: accuracy 46,7% dan macro-F1 0,459. Interval kepercayaan keduanya tumpang tindih, jadi keunggulan CNN belum pasti.
+- Uji LLM: 10 skenario lulus (10/10).
+- Uji alur terpadu: 6 skenario dijalankan di jaringan lokal. Skenario 6 berstatus sebagian (deteksi berkas diganti belum diuji).
+- Sepolia: deploy, penerbitan tiket, check-in, dan penolakan check-in kedua terbukti.
+- Uji penggunaan oleh 3 pengguna belum dilaksanakan.
 
-## 3. Struktur folder
+Rincian, keterbatasan, dan bukti ada di laporan.
+
+## 4. Struktur folder
 
 ```
 polnes-berunjuk-karya/
-  contracts/        Kontrak Solidity (TiketPameran.sol)
-  test/             Automated test Hardhat
-  scripts/          Script deploy
-  frontend/         Halaman web (HTML, JavaScript, Ethers.js)
-  ai/               Dataset manifest, skrip training, evaluasi   (akan dibuat)
-  backend/          API Python untuk inferensi                   (akan dibuat)
-  docs/             Konteks proyek, spesifikasi metadata
-  laporan/          Catatan, bukti, laporan akhir                (akan dibuat)
+  contracts/   Kontrak Solidity (TiketPameran.sol)
+  test/        Automated test Hardhat
+  scripts/     Script deploy
+  frontend/    Halaman web (index.html, app.js, config.localhost.js, config.sepolia.js)
+  ai/          Manifest, skrip split, pelatihan CNN, baseline SVM, pemeriksa dataset
+  backend/     API FastAPI: /health, /predict, /describe, /pin; skrip uji_llm.py
+  docs/        Konteks proyek, spesifikasi metadata, bukti deployment (deployment-sepolia.json)
+  laporan/     Log kontribusi dan bahan laporan
 ```
 
-## 4. Teknologi
+Tidak termasuk di repositori: `.env`, kunci, `node_modules`, dataset gambar (berlisensi), dan model `.keras`.
 
-| Bagian        | Teknologi                                                                 |
-| ------------- | ------------------------------------------------------------------------- |
-| Kontrak       | Solidity ^0.8.20, OpenZeppelin Contracts 5.0.2, Hardhat 2                 |
-| Standar token | ERC-721 (`ERC721URIStorage`) dengan `AccessControl`                       |
-| Web           | HTML, JavaScript, Ethers.js 6.13.4, MetaMask                              |
-| Penyimpanan   | IPFS dengan layanan pinning Pinata (paket gratis), diunggah lewat backend |
-| AI            | Python 3.10 atau 3.11, TensorFlow/Keras, scikit-learn                     |
-| Backend       | FastAPI, Uvicorn (port 8000)                                              |
-| LLM           | Gemini API (paket gratis), dengan deskripsi templat sebagai cadangan      |
-| Jaringan      | Hardhat lokal (chain ID 31337), lalu Sepolia untuk bukti akhir            |
+## 5. Versi tool
 
-## 5. Prasyarat
+| Tool | Versi |
+| --- | --- |
+| Node.js | v24.20.0 |
+| Python | 3.12.10 (lingkungan `backend/.venv312`) |
+| TensorFlow | 2.21.0 |
+| FastAPI dan Uvicorn | 0.165.0 dan 0.54.0 |
+| google-genai | 3.6.1 |
+| Solidity | ^0.8.20, OpenZeppelin Contracts 5.0.2, Hardhat 2 |
+| Ethers.js | 6.13.4 (dimuat dari CDN pada `frontend/index.html`) |
+| Model LLM | gemini-3.5-flash |
 
-- Node.js versi LTS, Git, VS Code
-- MetaMask dengan **wallet latihan terpisah** dari wallet pribadi
-- Python 3.10 atau lebih baru (untuk `ai/` dan `backend/`)
+Dependensi Node terkunci pada `package-lock.json`. Dependensi backend ada di `backend/requirements.txt`.
 
 ## 6. Instalasi
+
+Prasyarat: Node.js LTS, Git, Python, dan MetaMask dengan **wallet latihan terpisah** dari wallet pribadi.
 
 ```powershell
 git clone https://github.com/thirtyfp-cyber/polnes-berunjuk-karya.git
@@ -83,171 +85,157 @@ npm install
 npx hardhat test
 ```
 
-Hasil yang diharapkan: **19 passing**.
+Hasil yang diharapkan: **19 passing**. Untuk coverage: `npx hardhat coverage`.
 
-Atur identitas Git masing-masing:
-
-```powershell
-git config --global user.name "Nama Kamu"
-git config --global user.email "email-github-kamu@contoh.com"
-```
-
-## 6b. Persiapan per anggota
-
-Semua anggota mengerjakan di komputer masing-masing dan memakai asisten AI masing-masing. Langkah umum: clone repo, `git checkout -b nama-branch`, lalu ikuti bagian peran kalian.
-
-**A: Fauzan (Blockchain)**: `npm install`, `npx hardhat test`. Buat wallet Sepolia khusus latihan dan isi dari faucet. Simpan kunci hanya di `.env` lokal.
-
-**B: Idan (Frontend)**: `npm install`, jalankan `npx hardhat node`, deploy, lalu `npx serve frontend`. Unggah ke IPFS memanggil `POST http://localhost:8000/pin`, bukan langsung ke Pinata.
-
-**C: Rifki (AI)**:
+Backend:
 
 ```powershell
-python -m venv .venv
-.venv\Scripts\activate
-pip install tensorflow scikit-learn pandas pillow matplotlib
-```
-
-Dataset dan model disimpan di Google Drive, di Git hanya `ai/manifest.csv` dan skrip.
-
-**D: Sahwa (Backend dan LLM)**:
-
-```powershell
-python -m venv .venv
-.venv\Scripts\activate
-pip install fastapi uvicorn python-multipart requests python-dotenv google-genai pillow
+py -3.12 -m venv backend\.venv312
+backend\.venv312\Scripts\activate
+pip install -r backend\requirements.txt
 copy .env.example .env
-uvicorn backend.main:app --reload --port 8000
 ```
 
-Isi `.env` dengan kunci milik sendiri. Berkas `.env` tidak pernah di-commit.
+Isi `.env` dengan kunci milik sendiri. Berkas `.env` tidak pernah di-commit. Variabel yang dibutuhkan (hanya nama): `PINATA_JWT`, `GEMINI_API_KEY`, `SEPOLIA_RPC_URL`, `DEPLOYER_PRIVATE_KEY`, `PETUGAS_ADDRESS`.
+
+Model CNN (`model_final.keras`) tidak ada di repositori. Unduh dari folder Drive `polnes_ai/hasil_final` (tautan di bagian 11) dan simpan di `ai/hasil_final/model_final.keras`, yaitu jalur bawaan yang dibaca `backend/ai_router.py` (dapat diganti lewat variabel lingkungan, lihat baris 30 sampai 34 berkas itu). Tanpa model, `/predict` menjawab bahwa model belum tersedia.
 
 ## 7. Menjalankan secara lokal
 
-Gunakan dua jendela terminal, keduanya di folder proyek.
+Gunakan tiga jendela terminal di folder proyek.
 
-**Terminal 1** (biarkan berjalan):
+**Terminal 1** (node lokal, biarkan berjalan):
 
 ```powershell
 npx hardhat node
 ```
 
-**Terminal 2:**
+**Terminal 2** (deploy dan web):
 
 ```powershell
 npx hardhat run scripts/deploy.js --network localhost
 npx serve frontend
 ```
 
-Script deploy membuat `frontend/config.js` (alamat kontrak dan ABI) secara otomatis, serta tiga zona contoh dengan kuota 5.
+Script deploy menulis konfigurasi alamat dan ABI untuk jaringan yang dipakai (`frontend/config.localhost.js`) dan membuat tiga zona contoh berkuota 5.
+
+**Terminal 3** (backend, dijalankan dari dalam folder `backend`):
+
+```powershell
+cd backend
+.venv312\Scripts\activate
+uvicorn main:app --reload --port 8000
+```
+
+Pemeriksaan cepat: buka `http://localhost:8000/health` di browser.
+
+Frontend memanggil backend di `http://localhost:8000`. Tanpa backend, saran CNN, draf deskripsi, dan unggah IPFS tidak berjalan, tetapi penerbitan dan check-in tetap jalan lewat MetaMask.
 
 Pengaturan MetaMask untuk mode lokal:
 
-| Isian           | Nilai                   |
-| --------------- | ----------------------- |
-| Network name    | Hardhat Lokal           |
-| RPC URL         | `http://127.0.0.1:8545` |
-| Chain ID        | `31337`                 |
-| Currency symbol | ETH                     |
+| Isian | Nilai |
+| --- | --- |
+| Network name | Hardhat Lokal |
+| RPC URL | `http://127.0.0.1:8545` |
+| Chain ID | `31337` |
+| Currency symbol | ETH |
 
-Akun latihan dari node:
+Akun latihan dari node lokal:
 
-| Akun              | Peran             |
-| ----------------- | ----------------- |
-| Account #0        | Panitia dan admin |
-| Account #1        | Petugas check-in  |
-| Account #2 dan #3 | Peserta           |
+| Akun | Peran |
+| --- | --- |
+| Account #0 | Panitia dan admin |
+| Account #1 | Petugas check-in |
+| Account #2 dan #3 | Peserta |
 
 Setiap node lokal dimulai dari nol. Setelah node dijalankan ulang, di MetaMask pilih **Settings, Advanced, Clear activity tab data**, lalu deploy ulang.
 
-> Private key akun Hardhat bersifat **publik**. Pakai hanya di jaringan lokal. Jangan pernah dipakai di Sepolia atau jaringan sungguhan.
+> Private key akun Hardhat bersifat **publik**. Pakai hanya di jaringan lokal, jangan pernah di Sepolia atau jaringan sungguhan.
 
-## 8. Pengujian
+## 8. Mode Sepolia
+
+Frontend memilih konfigurasi berdasarkan jaringan yang aktif di MetaMask, sehingga mode lokal dan Sepolia tidak saling memakai alamat kontrak. Untuk Sepolia:
+
+1. Pakai wallet Sepolia latihan yang berbeda dari wallet pribadi, lalu isi dari faucet.
+2. Isi `SEPOLIA_RPC_URL`, `DEPLOYER_PRIVATE_KEY`, dan `PETUGAS_ADDRESS` di `.env` (jangan di-commit).
+3. Deploy: `npx hardhat run scripts/deploy.js --network sepolia` (nama jaringan sesuai `hardhat.config.js`).
+4. Pilih jaringan Sepolia di MetaMask, lalu buka frontend.
+
+## 9. Pengujian
 
 ```powershell
 npx hardhat test
 npx hardhat coverage
 ```
 
-Status saat ini: 19 test lulus, coverage 100% (statements, branches, functions, lines) pada `TiketPameran.sol`. Coverage tidak membuktikan kontrak bebas celah. Keamanan dianalisis terpisah di laporan.
+Status: 19 test lulus, coverage 100% pada `TiketPameran.sol`. Coverage tidak membuktikan kontrak bebas celah. Keamanan dianalisis terpisah di laporan (bagian 4.3 dan Lampiran F). Uji LLM dijalankan dengan `backend/uji_llm.py`.
 
-## 9. Format data bersama
+## 10. Format data
 
-Format ini **tidak diubah sepihak**. Perubahan harus disepakati lewat issue GitHub dan dicatat di `docs/KONTEKS_PROYEK.md`.
-
-Respons API prediksi (`backend/`, dipakai `frontend/`):
+Respons `POST /predict` (menerima satu gambar, field `file`):
 
 ```json
 {
-  "kategori": "ilustrasi",
-  "confidence": 0.91,
-  "deskripsi": "Draf deskripsi dari LLM...",
-  "model_versi": "mobilenetv2-ft-v1"
+  "kategori": "poster",
+  "confidence": 0.7053,
+  "probabilitas": { "fotografi": 0.0, "ilustrasi": 0.0, "poster": 0.0 },
+  "model_versi": "mobilenetv2-final-seed42",
+  "waktu_inferensi_ms": 0.0
 }
 ```
+
+Nilai di atas adalah contoh bentuk. Draf deskripsi diminta terpisah lewat `POST /describe`, yang mengembalikan `deskripsi`, `model_versi`, `sumber`, dan `catatan_tinjauan`.
 
 Metadata tiket di IPFS:
 
 ```json
 {
-  "name": "Tiket Zona Ilustrasi #1",
+  "name": "Judul karya",
   "description": "Deskripsi final yang sudah ditinjau panitia",
-  "image": "ipfs://CID_POSTER",
-  "category": "ilustrasi",
-  "creator": "sumber karya dan izin",
+  "image": "ipfs://CID_GAMBAR",
+  "category": "poster",
+  "creator": "pembuat atau sumber izin",
   "ai_assisted": true,
   "metadata_version": "1.0"
 }
 ```
 
-Data pribadi (NIM, nama peserta) **tidak boleh** masuk ke blockchain atau IPFS.
+Data pribadi (NIM, nama peserta) **tidak boleh** masuk ke blockchain atau IPFS. Berkas di IPFS publik tidak menjadi privat karena tombol UI dibatasi.
 
-## 10. Alur kerja Git
+## 11. Tautan bukti
 
-1. `git pull` sebelum mulai bekerja.
-2. Kerjakan di branch sendiri, misalnya `fitur-frontend`.
-3. `git add .`, `git commit -m "pesan jelas"`, `git push`.
-4. Buka Pull Request ke `main`. Satu anggota lain mereview sebelum Merge.
-5. Hanya ubah folder milik sendiri, kecuali sudah disepakati.
-6. Jalankan `git status` sebelum commit untuk memastikan tidak ada `.env` atau file rahasia.
+| Isi | Tautan |
+| --- | --- |
+| Folder pengumpulan (Drive) | `[ISI]` |
+| Model dan hasil AI (`polnes_ai/hasil_final`) | `[ISI]` |
+| Laporan (PDF dan Word) | `[ISI]` |
+| Video demo | `[ISI]` |
+| Slide | `[ISI]` |
+| Daftar issue | https://github.com/thirtyfp-cyber/polnes-berunjuk-karya/issues |
 
-Jangan pernah menyimpan di repositori: `.env`, private key, seed phrase, API key (misalnya Pinata), `node_modules`, dataset besar, dan model berukuran besar. Dataset dan model disimpan di Google Drive kelompok dan ditautkan di bawah.
+Tautan GitHub bukan pengganti folder pengumpulan.
 
-## 11. Tautan bersama
+## 12. Bukti deployment (Sepolia)
 
-| Isi                         | Tautan                                                         |
-| --------------------------- | -------------------------------------------------------------- |
-| Folder Google Drive dataset | [isi tautan]                                                   |
-| Folder pengumpulan akhir    | [isi tautan]                                                   |
-| Daftar issue                | https://github.com/thirtyfp-cyber/polnes-berunjuk-karya/issues |
+| Isian | Nilai |
+| --- | --- |
+| Jaringan | Sepolia, chain ID 11155111 |
+| Alamat kontrak | `0x27e0782AcF17e7D0609D50C44748EEc2b9b2364A` |
+| Transaksi deploy | blok 12165012; hash lengkap di `docs/deployment-sepolia.json` |
+| gasUsed deploy | 21.951.989 |
+| gasUsed penerbitan tiket (mint) | 916.200 (tiket #1) dan 720.360 (tiket #2, aplikasi final) |
+| gasUsed check-in | 132.565 |
+| gasUsed transfer | 55.683 (Hardhat lokal; belum diukur di Sepolia) |
 
-## 12. Status pengerjaan
+Hash, blok, dan CID transaksi alur akhir (tiket #2) ada di laporan, Lampiran D.
 
-| Fase | Isi                                              | Status   |
-| ---- | ------------------------------------------------ | -------- |
-| 0    | Persiapan alat dan repo                          | Selesai  |
-| 1    | Smart contract tiket                             | Selesai  |
-| 2    | 19 test, coverage 100%                           | Selesai  |
-| 3    | Frontend dan MetaMask                            | Berjalan |
-| 4    | IPFS (poster dan metadata)                       | Belum    |
-| 5    | Dataset dan model AI (CNN, SVM)                  | Belum    |
-| 6    | LLM dan integrasi AI ke web                      | Belum    |
-| 7    | Deploy Sepolia, uji alur, uji pengguna, keamanan | Belum    |
-| 8    | Laporan, video, slide, folder pengumpulan        | Belum    |
+## 13. Kontribusi
 
-## 13. Bukti deployment (diisi saat Fase 7)
-
-| Isian                     | Nilai    |
-| ------------------------- | -------- |
-| Jaringan                  | Sepolia  |
-| Chain ID                  | 11155111 |
-| Alamat kontrak            | [isi]    |
-| Transaksi deploy          | [isi]    |
-| gasUsed mint dan transfer | [isi]    |
+Pembagian kerja yang tercatat dari riwayat Git ada di `laporan/log_kontribusi.md` dan Lampiran B laporan. Pelatihan CNN, pengumpulan dataset, kontrak, test, frontend, dan integrasi backend dikerjakan oleh Fauzan; draf awal split dan SVM oleh Rifki; kerangka awal backend oleh Sahwa. Tidak ada kontribusi Idan yang tercatat di Git. Isi tabel ini harus sama dengan log kontribusi.
 
 ## 14. Bantuan AI dan integritas akademik
 
-Bantuan AI untuk kode atau penulisan dicatat di `laporan/log_kontribusi.md` (kolom "bantuan AI") dan dinyatakan di laporan akhir. Setiap anggota bertanggung jawab atas kode yang di-commit dan harus mampu menjelaskannya. Hasil test, coverage, receipt, dan status deployment **tidak direkayasa**.
+Asisten AI Claude dipakai secara luas sebagai alat bantu pengembangan dan penulisan, dan fitur deskripsi otomatis memakai Gemini API sebagai komponen sistem. Rinciannya ada di laporan, Lampiran C. Setiap anggota bertanggung jawab atas kode dan isi laporan, dan hasil test, coverage, receipt, serta status deployment tidak direkayasa.
 
 ## 15. Referensi
 
