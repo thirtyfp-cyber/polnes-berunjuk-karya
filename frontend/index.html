@@ -5,26 +5,74 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Polnes Berunjuk Karya — NFT Pameran Kampus</title>
     <style>
+      /* Microsoft Fluent 2 Design System — Light Mode Tokens */
       :root {
-        --bg-base: #0b0e11;
-        --bg-surface: #14181f;
-        --bg-card: #1b2029;
-        --bg-input: #101319;
-        --border-subtle: #272e3b;
-        --border-hover: #3b4659;
-        --text-primary: #f3f5f8;
-        --text-secondary: #9aa4b2;
-        --text-muted: #6b7280;
-        --accent-blue: #2081e2;
-        --accent-blue-hover: #1868b7;
-        --ok-bg: rgba(16, 185, 129, 0.14);
-        --ok-border: rgba(16, 185, 129, 0.45);
-        --ok-text: #6ee7b7;
-        --err-bg: rgba(239, 68, 68, 0.15);
-        --err-border: rgba(239, 68, 68, 0.5);
-        --err-text: #fca5a5;
-        --warn-bg: rgba(245, 158, 11, 0.15);
-        --warn-text: #fcd34d;
+        /* Neutral Backgrounds */
+        --colorNeutralBackground1: #ffffff;
+        --colorNeutralBackground1Hover: #f5f5f5;
+        --colorNeutralBackground1Pressed: #e0e0e0;
+        --colorNeutralBackground2: #fafafa;
+        --colorNeutralBackground3: #f5f5f5;
+        --colorNeutralBackground4: #f0f0f0;
+        --colorNeutralBackground5: #ebebeb;
+
+        /* Neutral Foregrounds */
+        --colorNeutralForeground1: #242424;
+        --colorNeutralForeground2: #424242;
+        --colorNeutralForeground3: #616161;
+        --colorNeutralForeground4: #707070;
+
+        /* Neutral Strokes */
+        --colorNeutralStroke1: #d1d1d1;
+        --colorNeutralStroke1Hover: #c7c7c7;
+        --colorNeutralStroke1Pressed: #b3b3b3;
+        --colorNeutralStroke2: #e0e0e0;
+        --colorNeutralStrokeAccessible: #616161;
+
+        /* Brand (Communication Blue) */
+        --colorBrandBackground: #0f6cbd;
+        --colorBrandBackgroundHover: #115ea3;
+        --colorBrandBackgroundPressed: #0c3b5e;
+        --colorBrandBackground2: #ebf3fc;
+        --colorBrandBackground2Hover: #cfe4fa;
+        --colorBrandStroke1: #0f6cbd;
+        --colorBrandStroke2: #b4d6fa;
+        --colorBrandForeground1: #0f6cbd;
+        --colorBrandForeground2: #115ea3;
+        --colorBrandForegroundLink: #115ea3;
+
+        /* Semantic Status (Fluent 2 MessageBar Light) */
+        --colorStatusSuccessBg: #f1faf1;
+        --colorStatusSuccessBorder: #9fd89f;
+        --colorStatusSuccessFg: #0e700e;
+
+        --colorStatusDangerBg: #fdf3f4;
+        --colorStatusDangerBorder: #eeacb2;
+        --colorStatusDangerFg: #b10e1c;
+
+        --colorStatusWarningBg: #fff9f5;
+        --colorStatusWarningBorder: #fdcfb4;
+        --colorStatusWarningFg: #8a3707;
+
+        --colorStatusInfoBg: #ebf3fc;
+        --colorStatusInfoBorder: #b4d6fa;
+        --colorStatusInfoFg: #0f548c;
+
+        /* Elevation Shadows */
+        --shadow2: 0 0 2px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.14);
+        --shadow4: 0 0 2px rgba(0, 0, 0, 0.12), 0 2px 4px rgba(0, 0, 0, 0.14);
+        --shadow8: 0 0 2px rgba(0, 0, 0, 0.12), 0 4px 8px rgba(0, 0, 0, 0.14);
+        --shadow16: 0 0 2px rgba(0, 0, 0, 0.12), 0 8px 16px rgba(0, 0, 0, 0.14);
+
+        /* Corner Radii */
+        --radiusSmall: 4px;
+        --radiusMedium: 8px;
+        --radiusLarge: 12px;
+        --radiusCircular: 9999px;
+
+        /* Motion */
+        --durationFast: 150ms;
+        --curveEasyEase: cubic-bezier(0.33, 0, 0.67, 1);
       }
 
       * {
@@ -33,22 +81,37 @@
 
       body {
         margin: 0;
-        font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont,
-          "Segoe UI", Roboto, sans-serif;
-        background-color: var(--bg-base);
-        color: var(--text-primary);
-        line-height: 1.5;
+        font-family: "Segoe UI Variable", "Segoe UI", -apple-system,
+          BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif;
+        font-size: 14px;
+        line-height: 20px;
+        color: var(--colorNeutralForeground1);
+        /* Subtle Mica-inspired Light Canvas */
+        background-color: var(--colorNeutralBackground3);
+        background-image: radial-gradient(
+            circle at 12% 0%,
+            rgba(15, 108, 189, 0.06),
+            transparent 42%
+          ),
+          radial-gradient(
+            circle at 88% 8%,
+            rgba(98, 100, 167, 0.05),
+            transparent 38%
+          );
+        background-attachment: fixed;
         -webkit-font-smoothing: antialiased;
+        min-height: 100vh;
       }
 
-      /* Top Navbar */
+      /* Top Command / Navigation Bar (Fluent 2 Acrylic Light) */
       .navbar {
         position: sticky;
         top: 0;
         z-index: 50;
-        background: rgba(11, 14, 17, 0.88);
-        backdrop-filter: blur(12px);
-        border-bottom: 1px solid var(--border-subtle);
+        background: rgba(255, 255, 255, 0.84);
+        backdrop-filter: blur(20px) saturate(160%);
+        -webkit-backdrop-filter: blur(20px) saturate(160%);
+        border-bottom: 1px solid var(--colorNeutralStroke2);
         padding: 12px 24px;
       }
 
@@ -71,25 +134,29 @@
       .brand-logo {
         width: 36px;
         height: 36px;
-        border-radius: 10px;
-        background: linear-gradient(135deg, #2081e2, #6366f1);
+        border-radius: var(--radiusMedium);
+        background: linear-gradient(135deg, #0f6cbd 0%, #2886de 100%);
         display: grid;
         place-items: center;
-        font-weight: 800;
-        font-size: 16px;
-        color: #fff;
-        box-shadow: 0 4px 14px rgba(32, 129, 226, 0.35);
+        font-weight: 600;
+        font-size: 15px;
+        letter-spacing: -0.01em;
+        color: #ffffff;
+        box-shadow: var(--shadow4);
       }
 
       .brand-title {
-        font-weight: 700;
+        font-weight: 600;
         font-size: 16px;
+        line-height: 22px;
+        color: var(--colorNeutralForeground1);
         letter-spacing: -0.01em;
       }
 
       .brand-sub {
-        font-size: 11px;
-        color: var(--text-secondary);
+        font-size: 12px;
+        line-height: 16px;
+        color: var(--colorNeutralForeground3);
       }
 
       .wallet-bar {
@@ -100,169 +167,216 @@
       }
 
       .pill {
-        background: var(--bg-card);
-        border: 1px solid var(--border-subtle);
-        border-radius: 10px;
-        padding: 6px 11px;
+        background: var(--colorNeutralBackground2);
+        border: 1px solid var(--colorNeutralStroke2);
+        border-radius: var(--radiusSmall);
+        padding: 5px 10px;
         font-size: 12px;
-        color: var(--text-secondary);
+        line-height: 16px;
+        color: var(--colorNeutralForeground3);
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
       }
 
       .pill span {
-        color: var(--text-primary);
+        color: var(--colorNeutralForeground1);
         font-weight: 600;
-        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
-          monospace;
+        font-family: "Cascadia Mono", ui-monospace, SFMono-Regular, Menlo,
+          Consolas, monospace;
+        max-width: 160px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
       }
 
-      /* Buttons */
+      /* Fluent 2 Buttons */
       button {
-        background: var(--bg-card);
-        color: var(--text-primary);
-        border: 1px solid var(--border-subtle);
-        border-radius: 10px;
-        padding: 9px 15px;
-        font-size: 13px;
-        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 32px;
+        padding: 6px 14px;
+        border-radius: var(--radiusSmall);
+        border: 1px solid var(--colorNeutralStroke1);
+        border-bottom-color: var(--colorNeutralStroke1Pressed);
+        background: var(--colorNeutralBackground1);
+        color: var(--colorNeutralForeground1);
         font-family: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 20px;
         cursor: pointer;
-        transition: all 0.16s ease;
+        transition: background-color var(--durationFast) var(--curveEasyEase),
+          border-color var(--durationFast) var(--curveEasyEase),
+          color var(--durationFast) var(--curveEasyEase),
+          box-shadow var(--durationFast) var(--curveEasyEase);
       }
 
       button:hover {
-        border-color: var(--border-hover);
-        background: #232a36;
+        background: var(--colorNeutralBackground1Hover);
+        border-color: var(--colorNeutralStroke1Hover);
+      }
+
+      button:active {
+        background: var(--colorNeutralBackground1Pressed);
+        border-color: var(--colorNeutralStroke1Pressed);
+      }
+
+      button:focus-visible {
+        outline: 2px solid var(--colorNeutralForeground1);
+        outline-offset: 1px;
       }
 
       .btn-primary {
-        background: var(--accent-blue);
-        border-color: var(--accent-blue);
+        background: var(--colorBrandBackground);
+        border-color: var(--colorBrandBackground);
+        border-bottom-color: var(--colorBrandBackgroundPressed);
         color: #ffffff;
       }
 
       .btn-primary:hover {
-        background: var(--accent-blue-hover);
-        border-color: var(--accent-blue-hover);
+        background: var(--colorBrandBackgroundHover);
+        border-color: var(--colorBrandBackgroundHover);
+      }
+
+      .btn-primary:active {
+        background: var(--colorBrandBackgroundPressed);
+        border-color: var(--colorBrandBackgroundPressed);
       }
 
       .btn-secondary {
-        background: rgba(32, 129, 226, 0.14);
-        border-color: rgba(32, 129, 226, 0.4);
-        color: #60a5fa;
+        background: var(--colorBrandBackground2);
+        border-color: var(--colorBrandStroke2);
+        color: var(--colorBrandForeground2);
       }
 
       .btn-secondary:hover {
-        background: rgba(32, 129, 226, 0.24);
-        border-color: #60a5fa;
+        background: var(--colorBrandBackground2Hover);
+        border-color: var(--colorBrandStroke1);
+        color: var(--colorBrandBackgroundPressed);
       }
 
       /* Main Container */
       .container {
         max-width: 1280px;
         margin: 0 auto;
-        padding: 20px 24px 48px;
+        padding: 24px 24px 56px;
       }
 
-      /* Hero Banner (OpenSea Collection Header Style) */
+      /* Hero Banner (Fluent 2 Light Mica / Surface Header) */
       .hero {
         position: relative;
         overflow: hidden;
-        border-radius: 16px;
-        border: 1px solid var(--border-subtle);
+        border-radius: var(--radiusLarge);
+        border: 1px solid var(--colorNeutralStroke2);
         background: radial-gradient(
-            circle at 88% 20%,
-            rgba(32, 129, 226, 0.28),
-            transparent 45%
+            circle at 92% 18%,
+            rgba(15, 108, 189, 0.12),
+            transparent 46%
           ),
           radial-gradient(
-            circle at 70% 85%,
-            rgba(139, 92, 246, 0.22),
-            transparent 50%
+            circle at 74% 90%,
+            rgba(0, 153, 188, 0.09),
+            transparent 48%
           ),
-          linear-gradient(135deg, #121722 0%, #19202e 100%);
+          linear-gradient(135deg, #ffffff 0%, #f7faff 100%);
+        box-shadow: var(--shadow4);
         padding: 28px 32px;
-        margin-bottom: 18px;
+        margin-bottom: 16px;
       }
 
       .badge {
-        display: inline-block;
-        background: var(--warn-bg);
-        color: var(--warn-text);
-        border: 1px solid rgba(245, 158, 11, 0.35);
-        padding: 4px 10px;
-        border-radius: 999px;
-        font-size: 11px;
+        display: inline-flex;
+        align-items: center;
+        background: var(--colorStatusWarningBg);
+        color: var(--colorStatusWarningFg);
+        border: 1px solid var(--colorStatusWarningBorder);
+        padding: 3px 10px;
+        border-radius: var(--radiusCircular);
+        font-size: 12px;
         font-weight: 600;
-        letter-spacing: 0.03em;
-        text-transform: uppercase;
-        margin-bottom: 10px;
+        line-height: 16px;
+        margin-bottom: 12px;
       }
 
       .hero h1 {
-        margin: 0 0 6px;
+        margin: 0 0 8px;
         font-size: 28px;
-        font-weight: 800;
+        line-height: 36px;
+        font-weight: 600;
         letter-spacing: -0.02em;
+        color: var(--colorNeutralForeground1);
       }
 
       .hero-desc {
-        margin: 0 0 16px;
-        color: var(--text-secondary);
+        margin: 0 0 20px;
+        color: var(--colorNeutralForeground2);
         font-size: 14px;
-        max-width: 680px;
+        line-height: 20px;
+        max-width: 720px;
       }
 
       .hero-meta {
         display: flex;
         flex-wrap: wrap;
-        gap: 24px;
-        padding-top: 14px;
-        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        gap: 28px;
+        padding-top: 16px;
+        border-top: 1px solid var(--colorNeutralStroke2);
       }
 
       .stat-item {
         display: flex;
         flex-direction: column;
+        gap: 2px;
       }
 
       .stat-val {
-        font-size: 15px;
-        font-weight: 700;
-        color: var(--text-primary);
+        font-size: 16px;
+        line-height: 22px;
+        font-weight: 600;
+        color: var(--colorNeutralForeground1);
       }
 
       .stat-lbl {
-        font-size: 11px;
-        color: var(--text-secondary);
+        font-size: 12px;
+        line-height: 16px;
+        color: var(--colorNeutralForeground3);
       }
 
-      /* Status Bar (#status className is overwritten by app.js, so target IDs directly) */
+      /* Fluent 2 MessageBar (#status className is overwritten by app.js) */
       #status {
-        padding: 12px 16px;
-        border-radius: 12px;
+        padding: 10px 16px;
+        border-radius: var(--radiusMedium);
         margin-bottom: 20px;
         font-size: 13.5px;
+        line-height: 20px;
         font-weight: 500;
-        background: rgba(32, 129, 226, 0.12);
-        border: 1px solid rgba(32, 129, 226, 0.35);
-        color: #93c5fd;
+        background: var(--colorStatusInfoBg);
+        border: 1px solid var(--colorStatusInfoBorder);
+        border-left: 4px solid var(--colorBrandBackground);
+        color: var(--colorStatusInfoFg);
         word-break: break-word;
+        box-shadow: var(--shadow2);
       }
 
       #status.ok {
-        background: var(--ok-bg);
-        border-color: var(--ok-border);
-        color: var(--ok-text);
+        background: var(--colorStatusSuccessBg);
+        border-color: var(--colorStatusSuccessBorder);
+        border-left: 4px solid var(--colorStatusSuccessFg);
+        color: var(--colorStatusSuccessFg);
       }
 
       #status.err {
-        background: var(--err-bg);
-        border-color: var(--err-border);
-        color: var(--err-text);
+        background: var(--colorStatusDangerBg);
+        border-color: var(--colorStatusDangerBorder);
+        border-left: 4px solid var(--colorStatusDangerFg);
+        color: var(--colorStatusDangerFg);
       }
 
       #status a {
-        color: #ffffff;
+        color: var(--colorBrandForegroundLink);
         text-decoration: underline;
         font-weight: 600;
         margin-left: 6px;
@@ -272,7 +386,7 @@
       .layout-grid {
         display: grid;
         grid-template-columns: 1fr 340px;
-        gap: 24px;
+        gap: 20px;
         align-items: start;
       }
 
@@ -283,46 +397,56 @@
       }
 
       .section-heading {
-        font-size: 17px;
-        font-weight: 700;
+        font-size: 18px;
+        line-height: 24px;
+        font-weight: 600;
+        color: var(--colorNeutralForeground1);
         margin: 0 0 12px;
         display: flex;
         align-items: center;
         justify-content: space-between;
       }
 
-      /* Cards */
+      /* Fluent 2 Cards */
       .kartu {
-        background: var(--bg-surface);
-        border: 1px solid var(--border-subtle);
-        border-radius: 14px;
-        padding: 18px;
-        margin-bottom: 18px;
+        background: var(--colorNeutralBackground1);
+        border: 1px solid var(--colorNeutralStroke2);
+        border-radius: var(--radiusMedium);
+        padding: 20px;
+        margin-bottom: 16px;
+        box-shadow: var(--shadow4);
       }
 
       .kartu h3 {
-        margin: 0 0 14px;
-        font-size: 16px;
-        font-weight: 700;
-        color: var(--text-primary);
+        margin: 0 0 16px;
+        font-size: 18px;
+        line-height: 24px;
+        font-weight: 600;
+        color: var(--colorNeutralForeground1);
       }
 
       .step-label {
-        font-size: 11px;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        color: #60a5fa;
-        margin-bottom: 8px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        line-height: 18px;
+        font-weight: 600;
+        color: var(--colorBrandForeground2);
+        background: var(--colorBrandBackground2);
+        border: 1px solid var(--colorBrandStroke2);
+        padding: 4px 10px;
+        border-radius: var(--radiusSmall);
+        margin-bottom: 12px;
       }
 
       hr {
         border: 0;
-        border-top: 1px solid var(--border-subtle);
-        margin: 18px 0;
+        border-top: 1px solid var(--colorNeutralStroke2);
+        margin: 20px 0;
       }
 
-      /* Form Inputs */
+      /* Fluent 2 Form Controls */
       .form-row {
         display: flex;
         flex-wrap: wrap;
@@ -334,48 +458,71 @@
       input,
       select,
       textarea {
-        background: var(--bg-input);
-        color: var(--text-primary);
-        border: 1px solid var(--border-subtle);
-        border-radius: 10px;
-        padding: 9px 12px;
-        font-size: 13px;
+        background: var(--colorNeutralBackground1);
+        color: var(--colorNeutralForeground1);
+        border: 1px solid var(--colorNeutralStroke1);
+        border-bottom: 1.5px solid var(--colorNeutralStrokeAccessible);
+        border-radius: var(--radiusSmall);
+        padding: 6px 10px;
+        min-height: 32px;
+        font-size: 14px;
+        line-height: 20px;
         font-family: inherit;
         outline: none;
-        transition: border-color 0.15s ease;
+        transition: border-color var(--durationFast) var(--curveEasyEase),
+          box-shadow var(--durationFast) var(--curveEasyEase),
+          background-color var(--durationFast) var(--curveEasyEase);
+      }
+
+      input:hover,
+      select:hover,
+      textarea:hover {
+        background: var(--colorNeutralBackground2);
+        border-color: var(--colorNeutralStroke1Hover);
+        border-bottom-color: var(--colorNeutralForeground2);
       }
 
       input:focus,
       select:focus,
       textarea:focus {
-        border-color: var(--accent-blue);
+        background: var(--colorNeutralBackground1);
+        border-color: var(--colorNeutralStroke1);
+        border-bottom-color: var(--colorBrandStroke1);
+        box-shadow: inset 0 -1.5px 0 0 var(--colorBrandStroke1);
       }
 
       input::placeholder,
       textarea::placeholder {
-        color: var(--text-muted);
+        color: var(--colorNeutralForeground4);
       }
 
       input[type="file"] {
-        padding: 6px 10px;
+        padding: 4px 8px;
         flex: 1;
         min-width: 220px;
       }
 
       input[type="file"]::file-selector-button {
-        background: var(--bg-card);
-        color: var(--text-primary);
-        border: 1px solid var(--border-subtle);
-        border-radius: 7px;
-        padding: 5px 10px;
+        background: var(--colorNeutralBackground3);
+        color: var(--colorNeutralForeground1);
+        border: 1px solid var(--colorNeutralStroke1);
+        border-radius: var(--radiusSmall);
+        padding: 4px 10px;
         margin-right: 10px;
         font-size: 12px;
         font-weight: 600;
+        font-family: inherit;
         cursor: pointer;
+        transition: background-color var(--durationFast) var(--curveEasyEase);
+      }
+
+      input[type="file"]::file-selector-button:hover {
+        background: var(--colorNeutralBackground5);
       }
 
       textarea {
         width: 100%;
+        padding: 8px 10px;
         resize: vertical;
       }
 
@@ -385,13 +532,14 @@
       }
 
       .kecil {
-        font-size: 12.5px;
-        color: var(--text-secondary);
-        word-break: break-all;
+        font-size: 12px;
+        line-height: 16px;
+        color: var(--colorNeutralForeground3);
+        word-break: break-word;
         margin: 6px 0;
       }
 
-      /* Optional live thumbnail preview before IPFS upload */
+      /* Live Thumbnail Preview */
       .preview-box {
         display: flex;
         gap: 14px;
@@ -403,58 +551,73 @@
         width: 96px;
         height: 96px;
         object-fit: cover;
-        border-radius: 10px;
-        border: 1px solid var(--border-subtle);
-        background: var(--bg-input);
+        border-radius: var(--radiusMedium);
+        border: 1px solid var(--colorNeutralStroke2);
+        background: var(--colorNeutralBackground3);
+        box-shadow: var(--shadow2);
       }
 
       /* Sidebar Zona Pameran */
       .sidebar-panel {
-        background: var(--bg-surface);
-        border: 1px solid var(--border-subtle);
-        border-radius: 14px;
-        padding: 16px;
+        background: var(--colorNeutralBackground1);
+        border: 1px solid var(--colorNeutralStroke2);
+        border-radius: var(--radiusMedium);
+        padding: 18px;
+        box-shadow: var(--shadow4);
       }
 
       #zona .kartu {
-        background: var(--bg-card);
-        border: 1px solid var(--border-subtle);
-        border-radius: 10px;
-        padding: 11px 13px;
+        background: var(--colorNeutralBackground2);
+        border: 1px solid var(--colorNeutralStroke2);
+        border-radius: var(--radiusMedium);
+        padding: 12px 14px;
         margin: 0 0 8px;
         font-size: 13px;
+        line-height: 18px;
         font-weight: 500;
-        color: var(--text-primary);
+        color: var(--colorNeutralForeground1);
+        box-shadow: none;
+        transition: background-color var(--durationFast) var(--curveEasyEase),
+          border-color var(--durationFast) var(--curveEasyEase);
+      }
+
+      #zona .kartu:hover {
+        background: var(--colorNeutralBackground1);
+        border-color: var(--colorNeutralStroke1);
       }
 
       #zona .kartu:last-child {
         margin-bottom: 0;
       }
 
-      /* OpenSea-style NFT Gallery Grid for #tiketSaya */
+      /* Fluent 2 Card Gallery Grid for #tiketSaya */
       #tiketSaya {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
         gap: 16px;
-        color: var(--text-secondary);
-        font-size: 13.5px;
+        color: var(--colorNeutralForeground3);
+        font-size: 14px;
       }
 
       #tiketSaya .kartu {
-        background: var(--bg-card);
-        border: 1px solid var(--border-subtle);
-        border-radius: 14px;
+        background: var(--colorNeutralBackground1);
+        border: 1px solid var(--colorNeutralStroke2);
+        border-radius: var(--radiusMedium);
         padding: 12px;
         margin: 0;
         display: flex;
         flex-direction: column;
         gap: 8px;
-        transition: transform 0.16s ease, border-color 0.16s ease;
+        box-shadow: var(--shadow4);
+        transition: transform var(--durationFast) var(--curveEasyEase),
+          box-shadow var(--durationFast) var(--curveEasyEase),
+          border-color var(--durationFast) var(--curveEasyEase);
       }
 
       #tiketSaya .kartu:hover {
-        transform: translateY(-3px);
-        border-color: var(--accent-blue);
+        transform: translateY(-2px);
+        box-shadow: var(--shadow8);
+        border-color: var(--colorBrandStroke2);
       }
 
       #tiketSaya .kartu img {
@@ -462,20 +625,48 @@
         max-width: 100% !important;
         height: 200px;
         object-fit: cover;
-        border-radius: 10px !important;
-        background: var(--bg-input);
+        border-radius: var(--radiusSmall) !important;
+        border: 1px solid var(--colorNeutralStroke2);
+        background: var(--colorNeutralBackground3);
       }
 
       #tiketSaya .kartu > div:not(.kecil) {
-        font-weight: 700;
+        font-weight: 600;
         font-size: 14px;
-        color: var(--text-primary);
+        line-height: 20px;
+        color: var(--colorNeutralForeground1);
       }
 
       #tiketSaya .kartu .kecil {
         margin: 0;
         font-size: 12px;
-        line-height: 1.45;
+        line-height: 16px;
+        color: var(--colorNeutralForeground3);
+        word-break: break-all;
+      }
+
+      /* Responsive Adjustments */
+      @media (max-width: 640px) {
+        .navbar {
+          padding: 12px 16px;
+        }
+
+        .container {
+          padding: 16px 16px 40px;
+        }
+
+        .hero {
+          padding: 20px;
+        }
+
+        .hero h1 {
+          font-size: 24px;
+          line-height: 32px;
+        }
+
+        .kartu {
+          padding: 16px;
+        }
       }
     </style>
   </head>
