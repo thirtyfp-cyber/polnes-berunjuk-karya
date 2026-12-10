@@ -2,12 +2,18 @@
 
 Tiket NFT pameran kampus dengan klasifikasi karya berbasis CNN dan deskripsi otomatis berbasis LLM.
 
-Proyek akhir terpadu mata kuliah **Kecerdasan Buatan** dan **Teknologi Blockchain (TIM4201)**, D4 Teknik Informatika Multimedia, Politeknik Negeri Samarinda. Dosen pengampu: Muhammad Farman Andrijasa.
+Proyek akhir terpadu mata kuliah **Kecerdasan Buatan** dan **Teknologi Blockchain (TIM4201)**, D4 Teknik Informatika Multimedia, Politeknik Negeri Samarinda. Dosen pengampu: M. Farman Andrijasa, S.Kom., M.Kom., Ph.D.
+
+Nama Anggota kelompok:
+1.Abdurrahman Raher Azzahidan. R
+2.Rifki Riyandi
+3.Muhammad Fauzan Mubarak
+4.Sahwa Ghaida Sanatiyah
 
 > **Catatan:** "Polnes Berunjuk Karya" adalah acara **simulasi** untuk proyek akhir, bukan kegiatan resmi Politeknik Negeri Samarinda. Seluruh transaksi memakai aset latihan di jaringan lokal dan testnet Sepolia.
 
 - Repositori: https://github.com/thirtyfp-cyber/polnes-berunjuk-karya
-- Versi rilis atau commit yang dikumpulkan: `[ISI: hasil git rev-parse --short HEAD]`
+- Versi rilis atau commit yang dikumpulkan: e6048da
 
 ## 1. Ringkasan
 
@@ -23,15 +29,15 @@ Prinsip: AI hanya memberi **saran**. Kewenangan (peran, kuota, sekali pakai) dit
 
 ## 2. Fitur
 
-| Bagian | Fitur |
-| --- | --- |
-| Kontrak | ERC-721 dengan `AccessControl` (peran panitia dan petugas), zona berkuota, check-in sekali pakai, event |
-| Test | 19 automated test, coverage 100% pada `TiketPameran.sol` |
-| AI | CNN MobileNetV2 (transfer learning) dan pembanding SVM pada split yang sama; evaluasi test 45 gambar |
-| LLM | Draf deskripsi (Gemini, dengan templat sebagai cadangan) dan penanda bantuan AI di metadata |
-| Web3 | MetaMask dan Ethers.js, penanganan jaringan salah, penolakan wallet, dan status transaksi |
-| IPFS | Gambar dan metadata diunggah ke Pinata lewat backend; metadata menyimpan kategori, pembuat, dan `ai_assisted` |
-| Deployment | Hardhat lokal (chain ID 31337) dan Sepolia (chain ID 11155111), dengan konfigurasi per jaringan |
+| Bagian     | Fitur                                                                                                         |
+| ---------- | ------------------------------------------------------------------------------------------------------------- |
+| Kontrak    | ERC-721 dengan `AccessControl` (peran panitia dan petugas), zona berkuota, check-in sekali pakai, event       |
+| Test       | 19 automated test, coverage 100% pada `TiketPameran.sol`                                                      |
+| AI         | CNN MobileNetV2 (transfer learning) dan pembanding SVM pada split yang sama; evaluasi test 45 gambar          |
+| LLM        | Draf deskripsi (Gemini, dengan templat sebagai cadangan) dan penanda bantuan AI di metadata                   |
+| Web3       | MetaMask dan Ethers.js, penanganan jaringan salah, penolakan wallet, dan status transaksi                     |
+| IPFS       | Gambar dan metadata diunggah ke Pinata lewat backend; metadata menyimpan kategori, pembuat, dan `ai_assisted` |
+| Deployment | Hardhat lokal (chain ID 31337) dan Sepolia (chain ID 11155111), dengan konfigurasi per jaringan               |
 
 ## 3. Hasil ringkas
 
@@ -61,16 +67,16 @@ Tidak termasuk di repositori: `.env`, kunci, `node_modules`, dataset gambar (ber
 
 ## 5. Versi tool
 
-| Tool | Versi |
-| --- | --- |
-| Node.js | v24.20.0 |
-| Python | 3.12.10 (lingkungan `backend/.venv312`) |
-| TensorFlow | 2.21.0 |
-| FastAPI dan Uvicorn | 0.165.0 dan 0.55.0 |
-| google-genai | 3.6.1 |
-| Solidity | ^0.8.20, OpenZeppelin Contracts 5.0.2, Hardhat 2 |
-| Ethers.js | 6.13.4 (dimuat dari CDN pada `frontend/index.html`) |
-| Model LLM | gemini-3.5-flash |
+| Tool                | Versi                                               |
+| ------------------- | --------------------------------------------------- |
+| Node.js             | v24.20.0                                            |
+| Python              | 3.12.10 (lingkungan `backend/.venv312`)             |
+| TensorFlow          | 2.21.0                                              |
+| FastAPI dan Uvicorn | 0.165.0 dan 0.55.0                                  |
+| google-genai        | 3.6.1                                               |
+| Solidity            | ^0.8.20, OpenZeppelin Contracts 5.0.2, Hardhat 2    |
+| Ethers.js           | 6.13.4 (dimuat dari CDN pada `frontend/index.html`) |
+| Model LLM           | gemini-3.5-flash                                    |
 
 Dependensi Node terkunci pada `package-lock.json`. Dependensi backend ada di `backend/requirements.txt`.
 
@@ -133,20 +139,20 @@ Frontend memanggil backend di `http://localhost:8000`. Tanpa backend, saran CNN,
 
 Pengaturan MetaMask untuk mode lokal:
 
-| Isian | Nilai |
-| --- | --- |
-| Network name | Hardhat Lokal |
-| RPC URL | `http://127.0.0.1:8545` |
-| Chain ID | `31337` |
-| Currency symbol | ETH |
+| Isian           | Nilai                   |
+| --------------- | ----------------------- |
+| Network name    | Hardhat Lokal           |
+| RPC URL         | `http://127.0.0.1:8545` |
+| Chain ID        | `31337`                 |
+| Currency symbol | ETH                     |
 
 Akun latihan dari node lokal:
 
-| Akun | Peran |
-| --- | --- |
-| Account #0 | Panitia dan admin |
-| Account #1 | Petugas check-in |
-| Account #2 dan #3 | Peserta |
+| Akun              | Peran             |
+| ----------------- | ----------------- |
+| Account #0        | Panitia dan admin |
+| Account #1        | Petugas check-in  |
+| Account #2 dan #3 | Peserta           |
 
 Setiap node lokal dimulai dari nol. Setelah node dijalankan ulang, di MetaMask pilih **Settings, Advanced, Clear activity tab data**, lalu deploy ulang.
 
@@ -204,28 +210,28 @@ Data pribadi (NIM, nama peserta) **tidak boleh** masuk ke blockchain atau IPFS. 
 
 ## 11. Tautan bukti
 
-| Isi | Tautan |
-| --- | --- |
-| Folder pengumpulan (Drive) | `[ISI]` |
-| Model dan hasil AI (`polnes_ai/hasil_final`) | `[ISI]` |
-| Laporan (PDF dan Word) | `[ISI]` |
-| Video demo | `[ISI]` |
-| Slide | `[ISI]` |
-| Daftar issue | https://github.com/thirtyfp-cyber/polnes-berunjuk-karya/issues |
+| Isi                        | Tautan                                                                                                                              |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Folder pengumpulan (Drive) | https://drive.google.com/drive/folders/1M-v5-gMaQAYgtHx_ALabOdVjUwT01d8e?usp=sharing                                                |
+| Model dan hasil AI         | https://drive.google.com/drive/folders/1StoSDb9aBP6nHwCFJee-CoXuFgoqjb0N?usp=sharing                                                |
+| Laporan (PDF dan Word)     | https://docs.google.com/document/d/1Oi1DOX_zOVGHvRfv3xvmXijsSEJuKOvB/edit?usp=sharing&ouid=110881422119583419423&rtpof=true&sd=true |
+| Video demo                 | https://drive.google.com/file/d/13621RgC21Hc_zdPHtE56kR7pZBLMEIUG/view?usp=sharing                                                  |
+| Slide                      | https://docs.google.com/presentation/d/11N_dSQlDUeJKJm0x6V0YJ_KNp0uIIDEMLtPrGmO7WKw/edit?usp=sharing                                |
+| Daftar issue               | https://github.com/thirtyfp-cyber/polnes-berunjuk-karya/issues                                                                      |
 
 Tautan GitHub bukan pengganti folder pengumpulan.
 
 ## 12. Bukti deployment (Sepolia)
 
-| Isian | Nilai |
-| --- | --- |
-| Jaringan | Sepolia, chain ID 11155111 |
-| Alamat kontrak | `0x27e0782AcF17e7D0609D50C44748EEc2b9b2364A` |
-| Transaksi deploy | blok 12165012; hash lengkap di `docs/deployment-sepolia.json` |
-| gasUsed deploy | 21.951.989 |
-| gasUsed penerbitan tiket (mint) | 916.200 (tiket #1) dan 720.360 (tiket #2, aplikasi final) |
-| gasUsed check-in | 132.565 |
-| gasUsed transfer | 55.683 (Hardhat lokal; belum diukur di Sepolia) |
+| Isian                           | Nilai                                                         |
+| ------------------------------- | ------------------------------------------------------------- |
+| Jaringan                        | Sepolia, chain ID 11155111                                    |
+| Alamat kontrak                  | `0x27e0782AcF17e7D0609D50C44748EEc2b9b2364A`                  |
+| Transaksi deploy                | blok 12165012; hash lengkap di `docs/deployment-sepolia.json` |
+| gasUsed deploy                  | 21.951.989                                                    |
+| gasUsed penerbitan tiket (mint) | 916.200 (tiket #1) dan 720.360 (tiket #2, aplikasi final)     |
+| gasUsed check-in                | 132.565                                                       |
+| gasUsed transfer                | 55.683 (Hardhat lokal; belum diukur di Sepolia)               |
 
 Hash, blok, dan CID transaksi alur akhir (tiket #2) ada di laporan, Lampiran D.
 
