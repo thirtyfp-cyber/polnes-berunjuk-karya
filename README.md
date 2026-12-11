@@ -5,6 +5,7 @@ Tiket NFT pameran kampus dengan klasifikasi karya berbasis CNN dan deskripsi oto
 Proyek akhir terpadu mata kuliah **Kecerdasan Buatan** dan **Teknologi Blockchain (TIM4201)**, D4 Teknik Informatika Multimedia, Politeknik Negeri Samarinda. Dosen pengampu: M. Farman Andrijasa, S.Kom., M.Kom., Ph.D.
 
 Nama Anggota kelompok:
+
 1. Abdurrahman Raher Azzahidan. R
 2. Rifki Riyandi
 3. Muhammad Fauzan Mubarak
@@ -237,7 +238,7 @@ Hash, blok, dan CID transaksi alur akhir (tiket #2) ada di laporan, Lampiran B (
 
 ## 13. Kontribusi
 
-Pembagian kerja yang tercatat dari riwayat Git ada di `laporan/log_kontribusi.md`. Pelatihan CNN, pengumpulan dataset, kontrak, test, frontend, dan integrasi backend dikerjakan oleh Fauzan; draf awal split dan SVM oleh Rifki; kerangka awal backend oleh Sahwa. Tidak ada kontribusi Idan yang tercatat di Git.
+Pembagian kerja yang tercatat dari riwayat Git ada di laporan/log_kontribusi.md. Pelatihan CNN, pengumpulan dataset, kontrak, test, frontend, dan integrasi backend dikerjakan oleh Fauzan; draf awal split dan SVM oleh Rifki; kerangka awal backend oleh Sahwa; sedangkan masukan skema warna tampilan antarmuka (frontend/index.html) dan koordinasi kelompok dibantu oleh Idan (tanpa commit kode langsung pada riwayat Git).
 
 ## 14. Bantuan AI dan integritas akademik
 
