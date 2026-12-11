@@ -5,10 +5,10 @@ Tiket NFT pameran kampus dengan klasifikasi karya berbasis CNN dan deskripsi oto
 Proyek akhir terpadu mata kuliah **Kecerdasan Buatan** dan **Teknologi Blockchain (TIM4201)**, D4 Teknik Informatika Multimedia, Politeknik Negeri Samarinda. Dosen pengampu: M. Farman Andrijasa, S.Kom., M.Kom., Ph.D.
 
 Nama Anggota kelompok:
-1.Abdurrahman Raher Azzahidan. R
-2.Rifki Riyandi
-3.Muhammad Fauzan Mubarak
-4.Sahwa Ghaida Sanatiyah
+1. Abdurrahman Raher Azzahidan. R
+2. Rifki Riyandi
+3. Muhammad Fauzan Mubarak
+4. Sahwa Ghaida Sanatiyah
 
 > **Catatan:** "Polnes Berunjuk Karya" adalah acara **simulasi** untuk proyek akhir, bukan kegiatan resmi Politeknik Negeri Samarinda. Seluruh transaksi memakai aset latihan di jaringan lokal dan testnet Sepolia.
 
@@ -174,7 +174,7 @@ npx hardhat test
 npx hardhat coverage
 ```
 
-Status: 19 test lulus, coverage 100% pada `TiketPameran.sol`. Coverage tidak membuktikan kontrak bebas celah. Keamanan dianalisis terpisah di laporan (bagian 4.3 dan Lampiran F). Uji LLM dijalankan dengan `backend/uji_llm.py`.
+Status: 19 test lulus, coverage 100% pada `TiketPameran.sol`. Coverage tidak membuktikan kontrak bebas celah. Keamanan dianalisis terpisah di laporan (bagian 4.3 dan Lampiran D, Tabel D5). Uji LLM dijalankan dengan `backend/uji_llm.py`.
 
 ## 10. Format data
 
@@ -233,15 +233,15 @@ Tautan GitHub bukan pengganti folder pengumpulan.
 | gasUsed check-in                | 132.565                                                       |
 | gasUsed transfer                | 55.683 (Hardhat lokal; belum diukur di Sepolia)               |
 
-Hash, blok, dan CID transaksi alur akhir (tiket #2) ada di laporan, Lampiran D.
+Hash, blok, dan CID transaksi alur akhir (tiket #2) ada di laporan, Lampiran B (serta tangkapan layar pada Lampiran C).
 
 ## 13. Kontribusi
 
-Pembagian kerja yang tercatat dari riwayat Git ada di `laporan/log_kontribusi.md` dan Lampiran B laporan. Pelatihan CNN, pengumpulan dataset, kontrak, test, frontend, dan integrasi backend dikerjakan oleh Fauzan; draf awal split dan SVM oleh Rifki; kerangka awal backend oleh Sahwa. Tidak ada kontribusi Idan yang tercatat di Git. Isi tabel ini harus sama dengan log kontribusi.
+Pembagian kerja yang tercatat dari riwayat Git ada di `laporan/log_kontribusi.md`. Pelatihan CNN, pengumpulan dataset, kontrak, test, frontend, dan integrasi backend dikerjakan oleh Fauzan; draf awal split dan SVM oleh Rifki; kerangka awal backend oleh Sahwa. Tidak ada kontribusi Idan yang tercatat di Git.
 
 ## 14. Bantuan AI dan integritas akademik
 
-Asisten AI Claude dipakai secara luas sebagai alat bantu pengembangan dan penulisan, dan fitur deskripsi otomatis memakai Gemini API sebagai komponen sistem. Rinciannya ada di laporan, Lampiran C. Setiap anggota bertanggung jawab atas kode dan isi laporan, dan hasil test, coverage, receipt, serta status deployment tidak direkayasa.
+Asisten AI Claude dipakai secara luas sebagai alat bantu pengembangan dan penulisan, dan fitur deskripsi otomatis memakai Gemini API sebagai komponen sistem. Rinciannya ada di laporan, Lampiran A. Setiap anggota bertanggung jawab atas kode dan isi laporan, dan hasil test, coverage, receipt, serta status deployment tidak direkayasa.
 
 ## 15. Referensi
 
