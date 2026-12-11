@@ -1,11 +1,11 @@
 ## Pemetaan akun
 
-| Anggota | Nama di Git                          | Akun GitHub     | Jumlah commit (`git shortlog -sne`)                                     |
-| ------- | ------------------------------------ | --------------- | ----------------------------------------------------------------------- |
-| Fauzan  | Mubarak (hamizanthirtyfps@gmail.com) | thirtyfp-cyber  | 19 commit non-merge (`git log --no-merges`); `git shortlog` mencatat 21 |
-| Rifki   | rfkriyandi (rfkriyadi@gmail.com)     | rfkriyandi      | 3                                                                       |
-| Sahwa   | sahwa (sanatiyah@gmail.com)          | sahwaghaida     | 1                                                                       |
-| Idan    | tidak ditemukan                      | tidak ditemukan | 0                                                                       |
+| Anggota | Nama di Git                          | Akun GitHub       | Jumlah commit (`git shortlog -sne`)                                     |
+| ------- | ------------------------------------ | ----------------- | ----------------------------------------------------------------------- |
+| Fauzan  | Mubarak (hamizanthirtyfps@gmail.com) | thirtyfp-cyber    | 19 commit non-merge (`git log --no-merges`); `git shortlog` mencatat 21 |
+| Rifki   | rfkriyandi (rfkriyadi@gmail.com)     | rfkriyandi        | 3                                                                       |
+| Sahwa   | sahwa (sanatiyah@gmail.com)          | sahwaghaida       | 1                                                                       |
+| Idan    | Abdur Idan                           | ChampagneWallIdan | 0                                                                       |
 
 Semua pull request (#1 sampai #10) dimerge melalui akun thirtyfp-cyber. Merge tidak dihitung sebagai bukti penulisan kode.
 
@@ -29,7 +29,7 @@ Semua pull request (#1 sampai #10) dimerge melalui akun thirtyfp-cyber. Merge ti
 - Menjalankan pelatihan model CNN di Colab (keterangan Fauzan)
 - Melanjutkan dan menguji baseline SVM setelah draf awal dari Rifki tanggal 4 November 2026 (keterangan Fauzan; commit f7b04b4)
 - Mengumpulkan seluruh 180 gambar dataset (kolom `pengumpul` pada `ai/manifest.csv` berisi "Fauzan" untuk 180 baris)
-- [ISI: kerja lain tanpa commit, misalnya uji skenario dan tangkapan layar]
+- uji 19 skenario dan membuat video demo
 
 ## Rifki
 
@@ -42,7 +42,7 @@ Semua pull request (#1 sampai #10) dimerge melalui akun thirtyfp-cyber. Merge ti
 **[Konfirmasi]**
 
 - Membuat draf awal baseline SVM pada 4 November 2026 (keterangan Fauzan, sesuai commit e7265a5)
-- [ISI oleh Rifki bila ada kerja lain. Pengumpulan gambar dan pelatihan CNN tidak dicatat atas nama Rifki: kolom `pengumpul` di manifest berisi Fauzan untuk seluruh 180 gambar.]
+- Mengecek kode bagian cnn dan hasil google colab
 
 ## Sahwa
 
@@ -59,4 +59,4 @@ Semua pull request (#1 sampai #10) dimerge melalui akun thirtyfp-cyber. Merge ti
 
 **[Konfirmasi]**
 
-- [ISI oleh Idan bila ada kerja non-Git beserta buktinya. Kalau tidak ada, biarkan kosong.]
+- Masukan skema warna tampilan antarmuka (frontend/index.html) dan koordinasi kelompok

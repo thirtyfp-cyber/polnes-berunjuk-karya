@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <!DOCTYPE html>
 <html lang="id">
   <head>
@@ -886,3 +887,893 @@
     </script>
   </body>
 </html>
+=======
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Polnes Berunjuk Karya — NFT Pameran Kampus</title>
+    <style>
+      :root {
+        --bg-canvas: #eef1f5;
+        --surface-white: #ffffff;
+        --surface-soft: #f7f8fa;
+        --border-light: #e2e8f0;
+        --border-med: #cbd5e1;
+        --text-dark: #0f172a;
+        --text-body: #334155;
+        --text-muted: #64748b;
+        --blue-start: #5b9df9;
+        --blue-mid: #2563eb;
+        --blue-end: #1d4ed8;
+        --cta-black: #111827;
+        --cta-black-hover: #1f2937;
+        --ok-bg: #ecfdf5;
+        --ok-border: #10b981;
+        --ok-text: #065f46;
+        --err-bg: #fef2f2;
+        --err-border: #ef4444;
+        --err-text: #991b1b;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", Roboto, sans-serif;
+        background: radial-gradient(
+          circle at 50% 0%,
+          #ffffff 0%,
+          var(--bg-canvas) 75%
+        );
+        color: var(--text-dark);
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+        min-height: 100vh;
+      }
+
+      .page-wrap {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 24px 20px 56px;
+      }
+
+      /* Top Mini Header */
+      .top-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 16px;
+        padding: 0 6px;
+      }
+
+      .top-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+        font-size: 15px;
+        color: var(--text-dark);
+      }
+
+      .top-logo-mini {
+        width: 32px;
+        height: 32px;
+        border-radius: 10px;
+        background: var(--surface-white);
+        border: 1px solid var(--border-light);
+        padding: 4px;
+        object-fit: contain;
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+      }
+
+      .top-tag {
+        background: var(--surface-white);
+        border: 1px solid var(--border-light);
+        border-radius: 999px;
+        padding: 5px 13px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-body);
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      }
+
+      /* Outer Soft-3D White Shell Card (Inspired by Reference) */
+      .shell-card {
+        background: var(--surface-white);
+        border-radius: 30px;
+        padding: 16px;
+        box-shadow: 0 20px 50px rgba(15, 23, 42, 0.07),
+          0 2px 8px rgba(15, 23, 42, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        margin-bottom: 22px;
+      }
+
+      /* Vibrant Blue Gradient Hero Card */
+      .blue-hero {
+        position: relative;
+        border-radius: 24px;
+        padding: 24px 28px 46px;
+        color: #ffffff;
+        background: radial-gradient(
+            circle at 18% 12%,
+            rgba(255, 255, 255, 0.34),
+            transparent 48%
+          ),
+          linear-gradient(
+            135deg,
+            var(--blue-start) 0%,
+            var(--blue-mid) 52%,
+            var(--blue-end) 100%
+          );
+        box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      }
+
+      .hero-top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+
+      .logo-badge-wrap {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .hero-logo-circle {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: #ffffff;
+        padding: 7px;
+        display: grid;
+        place-items: center;
+        box-shadow: 0 6px 16px rgba(15, 23, 42, 0.16);
+        flex-shrink: 0;
+      }
+
+      .hero-logo-circle img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      .hero-org {
+        font-size: 13.5px;
+        font-weight: 700;
+        color: #ffffff;
+      }
+
+      .hero-suborg {
+        font-size: 11.5px;
+        color: rgba(255, 255, 255, 0.85);
+      }
+
+      .glass-pill {
+        background: rgba(255, 255, 255, 0.18);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        backdrop-filter: blur(8px);
+        color: #ffffff;
+        border-radius: 999px;
+        padding: 5px 14px;
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+      }
+
+      .hero-center {
+        text-align: center;
+        max-width: 720px;
+        margin: 0 auto;
+      }
+
+      .hero-center h1 {
+        margin: 10px 0 6px;
+        font-size: 30px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: #ffffff;
+      }
+
+      .hero-center p {
+        margin: 0 auto 16px;
+        font-size: 13.5px;
+        color: rgba(255, 255, 255, 0.9);
+        max-width: 600px;
+      }
+
+      /* Wallet Metadata Grid inside Blue Card */
+      .wallet-info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 8px;
+        margin-top: 12px;
+      }
+
+      .wallet-chip {
+        background: rgba(15, 23, 42, 0.22);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 14px;
+        padding: 8px 12px;
+        text-align: left;
+        font-size: 11.5px;
+        color: rgba(255, 255, 255, 0.82);
+        word-break: break-all;
+      }
+
+      .wallet-chip strong {
+        display: block;
+        color: #ffffff;
+        font-size: 12.5px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+          monospace;
+        margin-top: 2px;
+      }
+
+      /* Overlapping Circular Feature Badges (Signature Visual from Screenshot) */
+      .overlap-badges {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 14px;
+        margin-top: -26px;
+        margin-bottom: 16px;
+        position: relative;
+        z-index: 5;
+      }
+
+      .circle-badge {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .circle-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        border: 4px solid var(--surface-white);
+        display: grid;
+        place-items: center;
+        font-size: 12px;
+        font-weight: 800;
+        color: #1e293b;
+        box-shadow: 0 6px 14px rgba(15, 23, 42, 0.12);
+      }
+
+      .cb-1 {
+        background: #bbf7d0;
+      }
+      .cb-2 {
+        background: #fde68a;
+      }
+      .cb-3 {
+        background: #fbcfe8;
+      }
+      .cb-4 {
+        background: #bae6fd;
+      }
+
+      .circle-label {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--text-body);
+      }
+
+      /* Inner Transaction/Status Row (Matches "Last transaction" card in screenshot) */
+      .status-row-card {
+        background: var(--surface-soft);
+        border: 1px solid var(--border-light);
+        border-radius: 18px;
+        padding: 12px 16px;
+        margin-bottom: 14px;
+      }
+
+      .status-row-header {
+        display: flex;
+        justify-content: space-between;
+        font-size: 11.5px;
+        font-weight: 600;
+        color: var(--text-muted);
+        margin-bottom: 6px;
+      }
+
+      #status {
+        padding: 10px 14px;
+        border-radius: 12px;
+        font-size: 13.5px;
+        font-weight: 600;
+        background: #eff6ff;
+        border: 1px solid #bfdbfe;
+        color: #1e40af;
+        word-break: break-word;
+      }
+
+      #status.ok {
+        background: var(--ok-bg);
+        border-color: var(--ok-border);
+        color: var(--ok-text);
+      }
+
+      #status.err {
+        background: var(--err-bg);
+        border-color: var(--err-border);
+        color: var(--err-text);
+      }
+
+      #status a {
+        color: #1d4ed8;
+        text-decoration: underline;
+        font-weight: 700;
+        margin-left: 6px;
+      }
+
+      /* Pill Action Bar (Matches Receive ↓ & Send ↑ Pill Buttons) */
+      .pill-action-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .pill-stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .soft-pill {
+        background: var(--surface-soft);
+        border: 1px solid var(--border-light);
+        border-radius: 999px;
+        padding: 9px 16px;
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--text-body);
+      }
+
+      /* Buttons */
+      button {
+        border-radius: 999px;
+        padding: 10px 20px;
+        font-size: 13.5px;
+        font-weight: 700;
+        font-family: inherit;
+        cursor: pointer;
+        border: 1px solid var(--border-med);
+        background: var(--surface-white);
+        color: var(--text-dark);
+        transition: all 0.16s ease;
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      }
+
+      button:hover {
+        background: #f1f5f9;
+        transform: translateY(-1px);
+      }
+
+      .btn-black {
+        background: var(--cta-black);
+        border-color: var(--cta-black);
+        color: #ffffff;
+        box-shadow: 0 6px 16px rgba(17, 24, 39, 0.22);
+      }
+
+      .btn-black:hover {
+        background: var(--cta-black-hover);
+        border-color: var(--cta-black-hover);
+      }
+
+      .btn-blue {
+        background: var(--blue-mid);
+        border-color: var(--blue-mid);
+        color: #ffffff;
+        box-shadow: 0 6px 16px rgba(37, 99, 235, 0.22);
+      }
+
+      .btn-blue:hover {
+        background: var(--blue-end);
+        border-color: var(--blue-end);
+      }
+
+      /* Workspace Grid */
+      .workspace-grid {
+        display: grid;
+        grid-template-columns: 1fr 330px;
+        gap: 20px;
+        align-items: start;
+      }
+
+      @media (max-width: 900px) {
+        .workspace-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .kartu {
+        background: var(--surface-white);
+        border: 1px solid var(--border-light);
+        border-radius: 26px;
+        padding: 22px;
+        margin-bottom: 20px;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+      }
+
+      .kartu h3,
+      .section-title {
+        margin: 0 0 14px;
+        font-size: 17px;
+        font-weight: 800;
+        color: var(--text-dark);
+      }
+
+      .sub-box {
+        background: var(--surface-soft);
+        border: 1px solid var(--border-light);
+        border-radius: 18px;
+        padding: 16px;
+        margin-bottom: 14px;
+      }
+
+      .sub-box:last-child {
+        margin-bottom: 0;
+      }
+
+      .step-tag {
+        display: inline-block;
+        font-size: 11.5px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--blue-mid);
+        margin-bottom: 10px;
+      }
+
+      .form-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+        margin-bottom: 10px;
+      }
+
+      .form-row:last-child {
+        margin-bottom: 0;
+      }
+
+      input,
+      select,
+      textarea {
+        background: var(--surface-white);
+        color: var(--text-dark);
+        border: 1.5px solid var(--border-med);
+        border-radius: 12px;
+        padding: 10px 13px;
+        font-size: 13.5px;
+        font-family: inherit;
+        outline: none;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      input:focus,
+      select:focus,
+      textarea:focus {
+        border-color: var(--blue-mid);
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+      }
+
+      input[type="file"] {
+        padding: 7px 10px;
+        flex: 1;
+        min-width: 210px;
+      }
+
+      input[type="file"]::file-selector-button {
+        background: var(--cta-black);
+        color: #ffffff;
+        border: none;
+        border-radius: 999px;
+        padding: 6px 12px;
+        margin-right: 10px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      textarea {
+        width: 100%;
+        resize: vertical;
+      }
+
+      .grow {
+        flex: 1;
+        min-width: 170px;
+      }
+
+      .kecil {
+        font-size: 13px;
+        color: var(--text-body);
+        word-break: break-all;
+        margin: 6px 0;
+        font-weight: 500;
+      }
+
+      .preview-wrap {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+        margin: 8px 0;
+      }
+
+      #previewPoster {
+        width: 96px;
+        height: 96px;
+        object-fit: cover;
+        border-radius: 14px;
+        border: 1.5px solid var(--border-med);
+        background: var(--surface-white);
+      }
+
+      /* Sidebar Zona Pameran */
+      #zona .kartu {
+        background: var(--surface-soft);
+        border: 1px solid var(--border-light);
+        border-radius: 16px;
+        padding: 12px 14px;
+        margin: 0 0 10px;
+        font-size: 13px;
+        font-weight: 600;
+        box-shadow: none;
+      }
+
+      #zona .kartu:last-child {
+        margin-bottom: 0;
+      }
+
+      /* Ticket Gallery Grid */
+      #tiketSaya {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+        gap: 16px;
+        color: var(--text-body);
+        font-size: 13.5px;
+      }
+
+      #tiketSaya .kartu {
+        background: var(--surface-soft);
+        border: 1px solid var(--border-light);
+        border-radius: 20px;
+        padding: 12px;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        box-shadow: none;
+        transition: transform 0.16s ease, box-shadow 0.16s ease;
+      }
+
+      #tiketSaya .kartu:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+      }
+
+      #tiketSaya .kartu img {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 195px;
+        object-fit: cover;
+        border-radius: 14px !important;
+        border: 1px solid var(--border-light);
+      }
+
+      #tiketSaya .kartu > div:not(.kecil) {
+        font-weight: 800;
+        font-size: 14.5px;
+        color: var(--text-dark);
+      }
+
+      #tiketSaya .kartu .kecil {
+        margin: 0;
+        font-size: 12px;
+        line-height: 1.45;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-wrap">
+      <!-- Top Bar -->
+      <div class="top-bar">
+        <div class="top-brand">
+          <img
+            src="logo.png"
+            alt="Logo"
+            class="top-logo-mini"
+            onerror="this.style.display='none'"
+          />
+          <span>Polnes Berunjuk Karya • DApp Showcase</span>
+        </div>
+        <span class="top-tag">Acara Simulasi Proyek Akhir</span>
+      </div>
+
+      <!-- Main Wallet-Style Showcase Card -->
+      <section class="shell-card">
+        <div class="blue-hero">
+          <div class="hero-top">
+            <div class="logo-badge-wrap">
+              <div class="hero-logo-circle">
+                <img
+                  src="logo.png"
+                  alt="Logo Polnes Berunjuk Karya"
+                  onerror="this.replaceWith(document.createTextNode('PB'))"
+                />
+              </div>
+              <div>
+                <div class="hero-org">D4 Teknik Informatika Multimedia</div>
+                <div class="hero-suborg">Politeknik Negeri Samarinda</div>
+              </div>
+            </div>
+            <span class="glass-pill">ERC-721 • IPFS Pinata • CNN + LLM</span>
+          </div>
+
+          <div class="hero-center">
+            <span class="glass-pill">TIKET NFT PAMERAN KAMPUS</span>
+            <h1>Polnes Berunjuk Karya</h1>
+            <p>
+              Penerbitan tiket pameran berkuota berbasis smart contract dengan
+              klasifikasi karya CNN MobileNetV2 dan draf deskripsi LLM yang
+              ditinjau panitia.
+            </p>
+          </div>
+
+          <div class="wallet-info-grid">
+            <div class="wallet-chip">
+              Akun Terhubung
+              <strong id="akun">-</strong>
+            </div>
+            <div class="wallet-chip">
+              Jaringan Aktif
+              <strong id="jaringan">-</strong>
+            </div>
+            <div class="wallet-chip">
+              Peran Wallet
+              <strong id="peran">-</strong>
+            </div>
+            <div class="wallet-chip">
+              Alamat Kontrak
+              <strong id="kontrak">-</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Overlapping Category & AI Badges -->
+        <div class="overlap-badges">
+          <div class="circle-badge">
+            <div class="circle-icon cb-1">ILU</div>
+            <span class="circle-label">Ilustrasi</span>
+          </div>
+          <div class="circle-badge">
+            <div class="circle-icon cb-2">FOT</div>
+            <span class="circle-label">Fotografi</span>
+          </div>
+          <div class="circle-badge">
+            <div class="circle-icon cb-3">POS</div>
+            <span class="circle-label">Poster</span>
+          </div>
+          <div class="circle-badge">
+            <div class="circle-icon cb-4">LLM</div>
+            <span class="circle-label">Deskripsi</span>
+          </div>
+        </div>
+
+        <!-- Status Transaction Row -->
+        <div class="status-row-card">
+          <div class="status-row-header">
+            <span>Status Sistem &amp; Transaksi</span>
+            <span>Real-time Web3</span>
+          </div>
+          <div id="status">Belum terhubung.</div>
+        </div>
+
+        <!-- Bottom Action Pill Bar -->
+        <div class="pill-action-bar">
+          <div class="pill-stats">
+            <span class="soft-pill">180 Karya Terkurasi</span>
+            <span class="soft-pill">19 Unit Test (100%)</span>
+            <span class="soft-pill">Sepolia &amp; Hardhat Lokal</span>
+          </div>
+          <button id="btnConnect" class="btn-black">
+            Hubungkan MetaMask ↑
+          </button>
+        </div>
+      </section>
+
+      <!-- Main Application Area (Unlocked after wallet connection) -->
+      <div id="app" hidden>
+        <div class="workspace-grid">
+          <!-- Left Column: Role Panels & My Tickets -->
+          <div>
+            <div id="panelPanitia" class="kartu" hidden>
+              <h3>Panel Panitia</h3>
+
+              <div class="sub-box">
+                <span class="step-tag">1. Buat Zona Pameran</span>
+                <div class="form-row">
+                  <input
+                    id="namaZona"
+                    class="grow"
+                    placeholder="Nama zona baru"
+                  />
+                  <input
+                    id="kuotaZona"
+                    type="number"
+                    min="1"
+                    placeholder="Kuota"
+                    style="width: 110px"
+                  />
+                  <button id="btnBuatZona">Buat zona</button>
+                </div>
+              </div>
+
+              <div class="sub-box">
+                <span class="step-tag">2. Kurasi AI &amp; Unggah ke IPFS</span>
+                <div class="form-row">
+                  <input id="berkasPoster" type="file" accept="image/*" />
+                  <button id="btnSaranAi" type="button" class="btn-blue">
+                    Saran Kategori (CNN)
+                  </button>
+                </div>
+
+                <div class="preview-wrap">
+                  <img id="previewPoster" alt="Pratinjau karya" hidden />
+                  <div style="flex: 1">
+                    <div id="hasilAi" class="kecil"></div>
+                    <div class="form-row" style="margin-top: 6px">
+                      <label class="kecil" for="kategoriKarya"
+                        >Kategori final:</label
+                      >
+                      <select id="kategoriKarya">
+                        <option value="belum diklasifikasi">
+                          belum diklasifikasi
+                        </option>
+                        <option value="fotografi">fotografi</option>
+                        <option value="ilustrasi">ilustrasi</option>
+                        <option value="poster">poster</option>
+                      </select>
+                      <input
+                        id="namaKarya"
+                        class="grow"
+                        placeholder="Judul karya"
+                      />
+                      <input
+                        id="pembuatKarya"
+                        class="grow"
+                        placeholder="Pembuat / sumber izin"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <input
+                    id="faktaKarya"
+                    class="grow"
+                    placeholder="Fakta singkat karya (untuk draf LLM)"
+                  />
+                  <button id="btnSaranDeskripsi" type="button" class="btn-blue">
+                    Saran Deskripsi (LLM)
+                  </button>
+                </div>
+                <div id="hasilLlm" class="kecil"></div>
+
+                <div class="form-row">
+                  <textarea
+                    id="deskKarya"
+                    rows="3"
+                    placeholder="Deskripsi final karya (tinjau atau edit draf AI di sini sebelum unggah ke IPFS)"
+                  ></textarea>
+                </div>
+
+                <div class="form-row">
+                  <button id="btnUnggah" class="btn-black">
+                    Unggah ke IPFS ↑
+                  </button>
+                </div>
+                <div id="hasilCid" class="kecil"></div>
+              </div>
+
+              <div class="sub-box">
+                <span class="step-tag">3. Terbitkan Tiket NFT</span>
+                <div class="form-row">
+                  <input
+                    id="penerima"
+                    class="grow"
+                    placeholder="Alamat wallet penerima (0x...)"
+                  />
+                  <input
+                    id="idZona"
+                    type="number"
+                    min="1"
+                    placeholder="ID zona"
+                    style="width: 105px"
+                  />
+                </div>
+                <div class="form-row">
+                  <input
+                    id="uriTiket"
+                    class="grow"
+                    value="ipfs://contoh/metadata.json"
+                  />
+                  <button id="btnTerbit" class="btn-black">
+                    Terbitkan tiket ↑
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div id="panelPetugas" class="kartu" hidden>
+              <h3>Panel Petugas</h3>
+              <div class="sub-box">
+                <span class="step-tag"
+                  >Verifikasi &amp; Check-In Pintu Masuk</span
+                >
+                <div class="form-row">
+                  <input
+                    id="idCheckin"
+                    type="number"
+                    min="1"
+                    placeholder="ID tiket"
+                    style="width: 160px"
+                  />
+                  <button id="btnCheckin" class="btn-black">Check-in ↑</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="kartu">
+              <h2 class="section-title">Tiket Saya</h2>
+              <div id="tiketSaya"></div>
+            </div>
+          </div>
+
+          <!-- Right Sidebar: Zona Pameran -->
+          <aside class="kartu">
+            <h2 class="section-title">Zona Pameran</h2>
+            <div id="zona"></div>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+    <script src="config.localhost.js"></script>
+    <script src="config.sepolia.js"></script>
+    <script src="app.js"></script>
+    <script>
+      const inputPoster = document.getElementById("berkasPoster");
+      const imgPreview = document.getElementById("previewPoster");
+      if (inputPoster && imgPreview) {
+        inputPoster.addEventListener("change", () => {
+          const file = inputPoster.files && inputPoster.files[0];
+          if (file) {
+            imgPreview.src = URL.createObjectURL(file);
+            imgPreview.hidden = false;
+          } else {
+            imgPreview.hidden = true;
+            imgPreview.removeAttribute("src");
+          }
+        });
+      }
+    </script>
+  </body>
+</html>
+>>>>>>> sepolia-deploy
